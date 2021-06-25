@@ -69,8 +69,8 @@ The `<collapsibleHeader>` tag expects exactly one child tag, which is used as th
 <2> We add `<collapsibleHeader>` which will create a custom collapsible title bar.  This tag expects 1 child XML tag, which it will make the contents of the title bar.
 <3> We add the `name` attribute to the `<tweetListView>` tag so that it can be referenced from the `scrollableComponent` attribute in the `<collapsibleHeader>` tag.  The collapsible header then listens to scroll activity on this component to know when to collapse and expand.
 
-Here is a short video clip of the collapsible header in action:
+https://youtu.be/DmquufraQaA[Here] is a short video clip of the collapsible header in action.
 
-video::DmquufraQaA[youtube, width=400, height=800]
+
 
 
