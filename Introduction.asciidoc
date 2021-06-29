@@ -1,0 +1,11 @@
+= Introduction
+
+CodeRAD is a framework for building native mobile apps for iOS and Android in Java and Kotlin.
+
+The ultimate goal of the project is to allow developers to build better, more-easily maintainable pixel-perfect apps using less code, and requiring in less development time than with competing technologies such as Flutter and React Native.
+
+== Fundamental Concepts
+
+image::images/CodeRADTopicHoneycomb.png[]
+
+CodeRAD is built around some well-established fundamental concepts and patterns..

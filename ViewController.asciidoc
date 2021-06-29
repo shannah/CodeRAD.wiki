@@ -1,0 +1,10 @@
+= ViewController
+
+See https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/ViewController.html[javadoc]
+
+== Synopsis
+
+A controller class that handles application logic for a view.
+
+In most cases a FormController will be sufficient to handle the logic for a form. Some more complex views may require their own controllers as well, in which case you might use a ViewController to handle Action dispatch on the view.
+

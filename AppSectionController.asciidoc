@@ -1,0 +1,7 @@
+= AppSectionController
+
+See https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/AppSectionController.html[javadoc]
+
+== Synopsis
+
+A controller for a section of an app. The primary purpose of this is to group a set of forms together into a section which can include common functionality.

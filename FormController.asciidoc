@@ -1,0 +1,8 @@
+= FormController
+
+See https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/FormController.html[javadoc]
+
+== Synopsis
+
+A controller for handling application logic related to a Form.  Typically, each form in the app has a FormController instance.  Every RAD view has a convenience `FormController` subclass generated for them to make it easier to create a Form using a particular view as its content.
+

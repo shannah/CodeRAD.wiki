@@ -1,0 +1,3 @@
+= CodeRAD Models
+
+image::images/EntityAnnotationProcessorFlow.png[]
