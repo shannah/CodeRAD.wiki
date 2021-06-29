@@ -14,8 +14,8 @@ link:Introduction[Introduction to CodeRAD]
 . link:CodeRADModels[Models]
 . Controllers
 . link:CodeRADActions[Actions]
-. link:Events[Events]
-. link:Tags[Tags]
+. link:CodeRADEvents[Events]
+. Tags
 
 == Getting Started
 
