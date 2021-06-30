@@ -1,3 +1,104 @@
 = CodeRAD Models
 
+Every app will define a set of classes to model it's data.  Sometimes these are referred to as "Business Objects", or "Domain models", or "Entities".  For example, in a _To Do List_ app, you would probably have a class called _ToDoItem_ (or equivalent), that encapsulates an item from the _To Do_ list.
+
+You might begin by using POJOs (Plain old Java Objects) for these models, but it doesn't take long before you feel the need for _more_ than POJOs offer out of the box.  At a minimum, domain models should be _observable_ so that views can be notified of changes to the model, and can update themselves in response.
+
+CodeRAD models support fine-grained observability and loose-coupling, making it possible for views to "bind" to their properties, and update themselves in response to changes.
+
+Models are defined by extending the `Entity` interface, and adding the `@RAD` annotation.  The CodeRAD annotation processor, will generate two concrete implementations of your model: a default implementation, and a "wrapper" implementation.
+
+.A diagram showing the CodeRAD annotation processor's generation of concrete implementations of your Model interface.
 image::images/EntityAnnotationProcessorFlow.png[]
+
+.An example model implementation that defines a single property: "name".
+[source,java]
+----
+import com.codename1.rad.models.Entity;
+import com.codename1.rad.schemas.Person;
+import com.codename1.rad.annotations.RAD;
+
+@RAD
+public interface MyModel extends Entity {
+
+    // Tagging the "name" property with the Person.name
+    // Allows for loose-coupling with views.  The view can "bind"
+    // to the Person.name tag rather than directly to this
+    // property.
+    @RAD(tag="Person.name")
+    public String getName();
+    public void setName(String name);
+
+    // .. define more properties
+}
+----
+
+== Creating New Instances of Model
+
+The CodeRAD annotation processor  will generate two concrete implementations of your model.  For a model _MyModel_, it would generate:
+
+_MyModelImpl_::
+A default concrete implementation of your model.
+
+_MyModelWrapper_::
+A wrapper class that will "wrap" another type of entity, and allow you to use the _MyModel_ API with it.
+
+You can use the _MyModelImpl_ class to create new instances of your model:
+
+[source,java]
+----
+MyModel model = new MyModelImpl();
+model.setName("Steve");
+----
+
+
+== Wrapping Entity with Your _Model_ API
+
+In order to support loose coupling, the annotation processor will generate a "wrapper" class for your model.  This class includes a static `wrap()` method that will "wrap" an existing entity so that it can be used as if it were an instance of your model.  This requires that the entities are compatible.
+
+[source,java]
+----
+Entity someEntity = ...;
+
+// Wrap someEntity as a MyModel.
+MyModel model = MyModelWrapper.wrap(someEntity);
+model.setName("Steve");
+
+someEntity.getText(Person.name); // "Steve"
+----
+
+== View Models
+
+CodeRAD views automatically generate a _view model_ using properties defined using `<define-tag>` tags.
+
+For example, given the view defined in "LoginPage.xml" with the following contents:
+
+[source,xml]
+----
+<?xml version="1.0" ?>
+<y>
+    <define-tag name="username"/>
+    <define-tag name="password"/>
+
+    <label>Enter Username:</label>
+    <radTextField tag="username"/>
+
+    <label>Enter Password</label>
+    <radTextField tag="password" component.constraint="TextArea.PASSWORD"/>
+
+</y>
+----
+
+This will generate a model named _LoginPageModel_ in the same package as the view.  This class will be used as the view's _view model_.
+
+== See Also
+
+https://shannah.github.io/CodeRAD/manual/#entities-properties-schemas-tags[Entities, Properties, and Schemas]::
+A section from the CodeRAD developers guide introductions.
+
+https://shannah.github.io/CodeRAD/manual/#_models[Models]::
+The _Models_ section of the _Getting Started_ tutorial in the CodeRAD developers guide.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/models/Entity.html[Entity javadocs]::
+The javadoc entry for _Entity_.
+

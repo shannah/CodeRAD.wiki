@@ -1,0 +1,76 @@
+= Controllers
+
+Controllers are in "control" of your application's flow control.  They are informed of all pertinent "events" in your application (both _user-triggered_ and otherwise), and they decide what to do in response to them.
+
+There are four main types of controllers in CodeRAD, and all extend the base _Controller_ class.
+
+.Class hierarchy of controller types.
+image::images/ControllerClassHierarchy.png[]
+
+link:ApplicationController[ApplicationController]::
+The root controller for the application.  All events that don't get consumed by a child controller will flow through this controller.
+
+link:FormController[FormController]::
+Each form in the app will have an associated _FormController_.
+
+link:ViewController[ViewController]::
+A component within a form _may_ have its own ViewController.
+
+AppSectionController::
+In larger apps, you may want to group multiple forms together into sections, as children of a common AppSectionController.
+
+
+Every CodeRAD application has at least one controller: The link:ApplicationController[ApplicationController]; which responds to at least _one_ event: The _Start_ event, which is fired whenever the app opens.
+
+When you create a new CodeRAD starter project in https://start.codenameone.com[Codename One initializr], the application controller will include the following `actionPerformed()` method:
+
+[source,java]
+----
+public void actionPerformed(ControllerEvent evt) {
+    with(evt, StartEvent.class, startEvent -> { <1>
+        if (!startEvent.isShowingForm()) { <2>
+            startEvent.setShowingForm(true); <3>
+            new StartPageController(this).show(); <4>
+        }
+    });
+    super.actionPerformed(evt);
+}
+----
+<1> `with(evt, StartEvent.class, startEvent ->{...})` Is an alternate way of saying "if (evt instanceof StartEvent.class) {...}".
+<2> `if (!startEvent.isShowingForm())` checks to see if a form has already been shown in response to the start event.  If the app was just reopened, it may display the "current" form that was showing before the app was closed, in which case we don't want to display a different form usually.
+<3> `startEvent.setShowingForm(true)` tells event listeners who process this event after us, that we have already shown a form in response to this event.
+<4> `new StartPageController(this).show()` creates a new _FormController_ and shows its form.
+
+== The Controller Hierarchy
+
+Every controller (except for the ApplicationController) has a _parent_ controller.  This creates a hierarchy among controllers (not to be confused with the class hierarchy).
+
+.The controller hierachy formed by following the _parent_ association of each controller.
+image::images/ControllerHierarchy.png[]
+
+This hierarchy is leveraged throughout CodeRAD to get features for "free".  Some examples include:
+
+Events::
+Events are propagated up through the controller hierarchy until they are consumed, or until they reach the "top" of the hierarchy (the ApplicationController).  This allows you to "handle" events at whatever level of specificity makes the most sense for your app.  E.g. You can handle events in the view controller for a specific component, or you can handle them in the Application Controller.
++
+.An example of event propagation.
+image::images/EventPropagationFlow3.png[]
+
+Navigation::
+If a _FormController_ has a _parent_ FormController, then it will include a _Back_ button which, when pressed, navigates "back" to the parent controller.
+
+Lookups::
+A "lookup" can be added to a controller, and looked up by any "child" controller or view.
+
+Actions::
+You can define actions inside any controller.  When a view is querying for actions to include in its UI, it effectively crawls up the controller hierarchy to find all applicable registered actions.
+
+== See Also
+
+https://shannah.github.io/CodeRAD/manual/#_controllers[Controllers]::
+The _Controllers_ chapter from the CodeRAD developers guide.
+
+https://shannah.github.io/CodeRAD/manual/#_custom_view_controllers[Custom View Controllers]::
+The _Custom View Controllers_ section of the _Getting Started_ tutorial.
+
+
