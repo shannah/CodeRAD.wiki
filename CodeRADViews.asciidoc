@@ -826,6 +826,8 @@ TIP: You can also use empty braces `{}` as short-hand for `{context.getEntity()}
 
 It is worth noting here that the `DetailView.xml` view includes a `rad-model="com.codename1.rad.sampler.models.UserProfile"` attribute, meaning that it expects its view model to of type `UserProfile`.
 
+.The MasterDetailView.  After clicking on the "Steve Hannah" link on the left, it loads the _DetailView_ into the right panel with "Steve Hannah's" profile as its view model.
+image::images/mater-detail-example.png[]
 
 === Specifying an Action Trigger
 
