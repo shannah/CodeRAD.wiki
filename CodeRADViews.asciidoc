@@ -34,6 +34,8 @@ A `FormController` that can be used for displaying this view in a Form.
 MyViewModel::
 A CodeRAD model that is used for the view's model. In this case, the view didn't include any `<define-tag>` tags, so the model would not contain any properties.  Note that the annotation processor would further generate two concrete implementations of `MyViewModel`: `MyViewModelImpl`, and `MyViewModelWrapper`.  See link:CodeRADModels[Models] for more information about these.
 
+TIP: You can view the Java source that is generated in the _common/target/generated-sources/annotations_ directory.  When debugging, you can add break-points in this code just like any other Java source file.
+
 If you wanted to display this view from Java code you could use the `MyViewController` class as follows:
 
 [source,java]
@@ -51,6 +53,32 @@ image::images/ViewAnnotationProcessorFlow.png[]
 With CodeRAD XML, you have access to _any_ Component in the your app's classpath.  To create a component, just add a tag with its _simple_ classname.  E.g. To create a `TextField` component, you could use the `<textField>` tag.
 
 TIP: Tag names are case-insensitive, though the convention is to use camel-case with the first character in lower case.
+
+=== Namespaces
+
+**Question(s):** How does the view know that the `<textField>` tag should generate an instance of `com.codename1.ui.TextField` and not `com.example.xyz.TextField`?  If you implement your own widget in `com.example.myapp.widgets.MyWidget`, how will the compiler know to use this class for instantiating the `<myWidget>` tag?
+
+**Answer(s):** RAD views support java-compatible _import_ statements help resolve the tag names to their fully-qualified component class names. There are a few packages that are imported by default, such as `com.codename1.ui`, `com.codename1.rad.ui`, `com.codename1.rad.ui.entityviews`, and a few more key packages.  To use components that are defined in other packages, you would need to add an _import_ statement to your view.
+
+Import statements should be placed inside an `<import>` tag inside the root XML tag of the view.  For example:
+
+[source,xml]
+----
+<?xml version="1.0"?>
+<y>
+    <import>
+        import com.example.myapp.widgets.*;
+    </import>
+
+    <myWidget/>
+</y>
+----
+
+For the above example, assume that you have created a custom component at `com.example.myapp.widgets.MyWidget`.  The `<myWidget/>` tag would instantiate this class because of the _import_ statement.
+
+TIP: _import_ statements are placed verbatim into the resulting Java _view_ class, so they are also helpful for _using_ classes inside your view's attributes and `<script>` tags also.
+
+
 
 === Component Properties
 
@@ -138,7 +166,7 @@ E.g.
 
 is perfectly fine, and will set the `preferredW` property to half the display width.
 
-=== Scalar Units for `int` attributes
+==== Scalar Units for `int` attributes
 
 When setting an "int" property, you can specify the value with one of the following units, and it will automatically convert the value to the appropriate number of pixels at runtime.
 
@@ -163,7 +191,7 @@ Some examples using units to set the `preferredW` property.
 | Bottom margin set to 2 pixels.
 |===
 
-=== Enum Literals for Enum Attributes
+==== Enum Literals for Enum Attributes
 
 When setting the value of an `enum` property, you can simply specify enum value you want to set.
 
@@ -204,7 +232,7 @@ cmp.setColor(Color.Red);
 ----
 
 
-=== "http://.." URLs for `Image` attributes
+==== "http://.." URLs for `Image` attributes
 
 When setting an `com.codename1.ui.Image` property, you can specify the attribute value as an `http://..` URL, in which case it will set the property to an instance of `URLImage` that loads the image at that URL.  When doing this, you can also append properties to the URL after a _space_, to set things like the image width, height, aspect ratio, and fill options.
 
@@ -226,7 +254,7 @@ When setting an `com.codename1.ui.Image` property, you can specify the attribute
 <label icon="jar:///chromebook.jpg width:50vw; scale:fill; mask:circle"/>
 ----
 
-==== Image Settings
+===== Image Settings
 
 When using "http://" URLs to specify an image, you can provide the following settings along with the URL as key-value pairs, as shown in the above examples.  The possible settings are:
 
@@ -246,7 +274,7 @@ mask::
 The mask settings for the image (whether to apply a mask).  Possible values are `circle`, `roundrect`, and `none`.
 
 
-=== `String[]` attributes with `csv:` prefix
+==== `String[]` attributes with `csv:` prefix
 
 When setting properties of type `String[]`, you can provide the attribute value as a comma-delimited list of strings if you prefix it with "csv:".
 
@@ -270,8 +298,543 @@ cmp.setStrings(new String[]{"Red", "Green", "Blue"});
 
 In order to realize the full potential of CodeRAD views, you need to bind the view to a view model.  A view model is automatically generated for each view by the annotation processor, but by default, the model doesn't contain any properties.  You can add properties to the view model via the `<define-tag>` tag, which will define a "Tag", and create a property in the view model with this tag.  You can then bind UI elements to this tag.
 
+For example, consider the following view:
 
+.com/example/views/LoginForm.xml
+[source,xml]
+----
+<?xml version="1.0"?>
+<y>
+    <title>Login</title>
+    <define-tag name="username" value="Person.identifier"/>
+    <define-tag name="password"/>
+    <define-tag name="rememberMe" type="boolean"/>
 
+    <label>Username</label>
+    <radTextField tag="username"/>
+
+    <label>Password</label>
+    <radTextField tag="password"/>
+
+    <label>Remember me?</label>
+    <radCheckBox tag="rememberMe"/>
+</y>
+----
+
+The above view would generate the following set of classes:
+
+.LoginForm.xml generates the view _LoginForm_, the FormController _LoginFormController_, and the Entity _LoginFormModel_.
+image::images/LoginExampleClassDiagram.png[]
+
+The `LoginFormModel` is the expected model class format for this view, although you can substitute any "compatible" model, whose properties have the same tags as the `LoginFormModel`.
+
+The `LoginFormController` class is a convenience class for displaying the `LoginForm` view inside its own form.  To display the `LoginForm` in this way, you could call:
+
+[source,java]
+----
+new LoginFormController(parentController).show();
+----
+
+Behind the scenes, this controller would construct a `LoginForm` view with an empty `LoginFormModel` instance as the model.
+
+You could also explicitly construct your own `LoginFormModel`, and pass it as the second argument of the constructor.
+
+[source, java]
+----
+LoginFormModel viewModel = new LoginFormModelImpl();
+viewModel.setUsername("Steve");
+viewModel.setPassword("MyPass555");
+viewModel.setRememberMe(true);
+new LoginFormController(parentController, viewModel).show();
+----
+
+=== Setting Explicit View Model
+
+In some cases, you already have an _Entity_ class and you want to design a view for it.  In this case, you don't need the view to generate its own view model, you just want it to work with your existing class.  For this scenario, you would add the `rad-model` attribute to the root XML tag in your view.
+
+e.g.
+
+[source,xml]
+----
+<?xml version="1.0" ?>
+<y rad-model="com.example.myapp.models.UserProfile">
+    <title>User Profile</title>
+
+    <!-- ... the rest of your view here -->
+</y>
+----
 
 
 image::images/MVC-SequenceDiagram.png[]
+
+== Bindings
+
+Setting a component property via its corresponding XML attribute will initialize the property value at the time that the view is created.  For example, consider the following `<textField>` tag.
+
+[source,xml]
+----
+<textField text="java:context.getEntity().getUsername()"/>
+----
+
+TIP: `context.getEntity()` gets a reference to the view model.
+
+The _text_ of this TextField will be set to the _username_ of the view model when it is first created.  But if the username of the model _changes_ later on, the textfield won't be updated - it will keep the original value.
+
+You can prefix "bind-" to the attribute name cause the property to be re-evaluated whenever the model changes.  Change the snippet to the following to achieve this result:
+
+[source,xml]
+----
+<textField bind-text="java:context.getEntity().getUsername()"/>
+----
+
+Now, the text field text will be updated to the model's _username_ whenever it changes.
+
+TIP: This binding is only a _one-way_ binding.  I.e. When the model value changes, the TextField will be updated, but the reverse is not true.  Entering text in the TextField will not automatically update the model. If you need a two-way binding on a TextField, you should use the `<radTextField>` tag instead.
+
+Bindings can be added to any property.  For example, the following binding will change the color of the text to red when the username is longer than 8 characters:
+
+[source,xml]
+----
+<textField bind-style.fgColor="java:(context.getEntity().getUsername() == null || context.getEntity().getUsername().length() <= 8) ? 0x0 : 0xff0000"/>
+----
+
+[TIP]
+====
+You can simplify the above expression using RAD macros as follows:
+
+[source,xml]
+----
+<textField bind-style.fgColor="java:(${username}.text.length() <= 8) ? 0x0 : 0xff0000"/>
+----
+====
+
+== RAD Macros
+
+It is common to need to access properties of the view model throughout the view.  E.g. in attributes, `<script>` tags, and bindings.  The default syntax for this can feel overly-verbose and cumbersome.  For example, to access the username property of the view model you would need to do:
+
+[source,java]
+----
+context.getEntity().getUsername()
+----
+
+And this expression might resolve to _null_ if the _username_ property hasn't been set on the model.  A null-safe version would be:
+
+[source,java]
+----
+context.getEntity().getText(username, "")
+----
+
+As a short-hand alternative, you can also use RAD macros to access properties.  The above snippet is equivalent to:
+
+[source,xml]
+----
+${username}.text
+----
+
+This is much shorter and easier to read.  You can use macros inside both your java expressions, and strings.  For example the following snippet uses the `username` property in a few different contexts:
+
+[source,xml]
+----
+<?xml version="1.0" ?>
+<y>
+    <define-tag name="username"/>
+
+    <spanLabel>Hello ${username}.text</spanLabel>
+
+    <textField bind-style.fgColor="java:(${username}.text.length() <= 8) ? 0x0 : 0xff0000"/>
+
+    <script>
+        if (${username}.text.length() > 0) {
+            System.out.println("Username length is " + ${username}.text.length());
+        }
+    </script>
+</y>
+----
+
+The `.text` suffix to the macro specifies that we want to get the property as a `String`.  The following table shows the available suffixes, the java equivalent, and the return type:
+
+
+|===
+|Macro | Equivalent | Return type
+
+|`${username}.text`
+|`context.getEntity().getText(username, "")`
+|`String`
+
+|`${rememberMe}.bool`
+|`context.getEntity().getBoolean(rememberMe, false)`
+|`boolean`
+
+|`${width}.int`
+|`context.getEntity().getInt(width, 0)`
+|`int`
+
+|`${width}.float`
+|`context.getEntity().getFloat(width, 0f)`
+|`float`
+
+|`${width}.double`
+|`context.getEntity().getDouble(width, 0.0)`
+|`double`
+
+|`${birthDate}.date`
+|`context.getEntity().getDate(birthDate, null)`
+|`java.util.Date`
+
+|`${userProfile}.entity`
+|`context.getEntity().getEntity(userProfile, null)`
+|`Entity`
+
+|`${newsFeed}.entityList`
+|`context.getEntity().getEntityList(newsFeed, null)`
+|`EntityList`
+
+|===
+
+== Transitions
+
+When component properties are changed as the result of a binding, the default behaviour is to revalidate the view instantly.  In some cases, this may be jarring to the user.  For example, consider the following binding:
+
+[source,xml]
+----
+<label bind-hidden="java:${errorMessage}.isEmpty()"
+    bind-text="java:${errorMessage}.text"
+/>
+----
+
+In this case, if the _errorMessage_ property of the view model is set to a non-empty String, it will result in the label being shown.  If the _errorMessage_ of the model is changed to the empty string or `null`, then the label will be hidden.  In the case where the label is transitioning from being hidden to being visible, it would be better if it transitioned into being, rather than just appearing.  Especially since its presence may affect the layout of the rest of the form (e.g. if may push components down that are rendered below it on the form).
+
+We can achieve a smooth transition using the `rad-transition` attribute as follows:
+
+[source,xml]
+----
+<label bind-hidden="java:${errorMessage}.isEmpty()"
+    bind-text="java:${errorMessage}.text"
+    rad-transition="hidden 0.3s"
+/>
+----
+
+In the example, the label would transition "in" over 0.3 seconds when it is shown, and it would transition "out" over 0.3 seconds when it is hidden.
+
+You can specify the transitions of multiple properties delimited with commas.  E.g.
+
+[source,xml]
+----
+<label ...
+    rad-transition="hidden 0.3s, uiid 200ms, style.fgColor 0.2s, etc..."
+/>
+----
+
+TIP: The `rad-transition` attribute can also be used in conjunction with the `rad-href` attribute to specify the transition when navigating to a different view.
+
+== Linking to Other Views
+
+CodeRAD allows you to add "links" to other views via the `rad-href` attribute, which can be added to the `<button>`, `<multiButton>`, or any other component that implements the `addActionListener(ActionListener)` method.
+
+Consider an app where you have three views: StartPage, AboutPage, and LoginPage.  We can add a link from StartPage to About page with the following button:
+
+[source,xml]
+----
+<button rad-href="#AboutPage">Go to About Page</button>
+----
+
+When the user presses this button, they will navigate to a new form with the _AboutPage_ view as its contents.
+
+=== Navigation Context
+
+When navigating to a new form, in CodeRAD, you need to be aware of the navigation hierarchy you are creating.  For example, should the new form be a "child" of the current form, a "sibling" of the current form, or a top-level form.  The most obvious difference is that a "child" form will include a "back" button back to the current form.  A "sibling"'s back button will go to "parent" of the current form.
+
+You can specify the navigation context by adding one of "child", "sibling", or "top" after the view name in the `rad-href` attribute as follows:
+
+[source,xml]
+----
+<!-- Navigate to about page as a "child" form
+    (The default context is "child")
+-->
+<button rad-href="#AboutPage">Go to About Page</button>
+
+<!-- Also Navigate to about page as a "child" form -->
+<button rad-href="#AboutPage child">Go to About Page</button>
+
+<!-- Navigate to about page as a "sibling" form -->
+<button rad-href="#AboutPage sibling">Go to About Page</button>
+
+<!-- Navigate to about page as a top level form
+    with no "back" button -->
+<button rad-href="#AboutPage top">Go to About Page</button>
+
+<!-- Navigate to about page as a top level form of the
+    current app section (only if using AppSectionController)
+-->
+<button rad-href="#AboutPage section">Go to About Page</button>
+
+
+----
+
+=== Loading Views into a Container
+
+The default behaviour of `rad-href` is to navigate to a new form.  However, it is also possible to load the target view into a container on the current form, or to display it inside a _Sheet_.
+
+The following example, uses a SplitPane where buttons in the _left_ pane cause content to be loaded into the _right_ pane.
+
+[source,xml]
+----
+<?xml version="1.0"?>
+<splitPane xsi:noNamespaceSchemaLocation="IFrameSample.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>IFrame Sample</title>
+    <y>
+        <button rad-href="#StartPage sel:#Center" rad-transition="rad-href 1s flip">Start Page</button>
+        <button rad-href="#BindingsPage sel:#Center" rad-transition="rad-href 1s flip">Bindings Page (Flip)</button>
+        <button rad-href="#BindingsPage sel:#Center" rad-transition="rad-href 1s slide">Bindings Page (Slide)</button>
+        <button rad-href="#BindingsPage sel:#Center" rad-transition="rad-href 1s cover">Bindings Page (Cover)</button>
+        <button rad-href="#BindingsPage sel:#Center" rad-transition="rad-href 1s fade">Bindings Page (Fade)</button>
+        <button rad-href="#BindingsPage sel:#Center" rad-transition="rad-href 1s uncover">Bindings Page (Uncover)</button>
+        <button rad-href="#IFrameSample sel:#Center" rad-transition="rad-href 1s flip">IFrame Sample Page</button>
+        <button rad-href="#CustomViewControllerSample sel:#Center" rad-transition="rad-href 1s flip">Custom View Controller</button>
+
+    </y>
+    <border name="Center">
+        <label layout-constraint="center">Placeholder for content</label>
+
+    </border>
+</splitPane>
+----
+
+TIP: This snippet also demonstrates the use of the `rad-transition` attribute to select a transition for displaying the content.
+
+In this case, rather than specifying the target of the `rad-href` attribute as "child", or "sibling", or "top", we use "sel:#Center", which references the `<border name="Center">` tag in the right panel of hte split pane.
+
+The general rule is that if the target is prefixed with "sel:", then the remainder of the target is interpreted as a https://www.codenameone.com/javadoc/com/codename1/ui/ComponentSelector.html[ComponentSelector] query, which is similar to a CSS selector.
+
+.SplitPane example.  The links on the left load other views into the container on the right via the `rad-href` tag.
+image::images/rad-href-splitpane-example.png[]
+
+==== Container Transitions
+
+The above example demonstrated the use of the `rad-transition` attribute to specify the transition that should be used for loading the views into their container.
+
+The syntax is:
+
+[source,xml]
+----
+rad-transition="rad-href [duration] [effect name]"
+----
+
+duration::
+The duration of the transition in either milliseconds or seconds.  E.g. "0.5s" would be 0.5s, and "300ms" would be 300 milliseconds.
+
+effect name::
+The name of the effect to use.  One of "flip", "fade", "slide-up", "slide-down", "slide-left", "slide-right", "cover-up", "cover-down", "cover-left", "cover-right", "uncover-up", "uncover-down", "uncover-left", and "uncover-right".
+
+=== Loading Views into a Sheet
+
+Using the "sheet" target in the `rad-href` attribute allows you to load views into a _Sheet_ instead of a new form, as demonstrated in the following snippet:
+
+[source,xml]
+----
+<?xml version="1.0"?>
+<y xsi:noNamespaceSchemaLocation="SheetSample.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>Sheet Sample</title>
+    <button rad-href="#StartPage sheet">Open Sheet</button>
+    <button rad-href="#StartPage sheet-top">Open Sheet Top</button>
+    <button rad-href="#StartPage sheet-left">Open Sheet Left</button>
+    <button rad-href="#StartPage sheet-right">Open Sheet Right</button>
+    <button rad-href="#StartPage sheet-center">Open Sheet center</button>
+</y>
+----
+
+.Example using the `sheet-*` targets in the `rad-href` attribute.  The links on the top load a view as a sheet.
+image::images/rad-href-sheet-target-example.png[]
+
+=== http:// and https:// URLs
+
+You can alternatively provide a web URL (i.e. _http://_ or _https://_) in the `rad-href` attribute.
+
+[source,xml]
+----
+<button rad-href="http://www.codenameone.com _blank">Go to CodenameOne Site</button>
+----
+
+This button will open the Codename One website in the platform's native browser.
+
+NOTE: Currently you must include the "_blank" target, which indicates that it should open in the system browser.  Other targets will be available in future versions to allow loading webpages inside the app either as part of a browser component on the current form, or in a browser component in a new form.
+
+=== Passing a View Model to the Target View
+
+In some cases, you may need to provide a view model to the target view.  For example, in a _master-detail_ view where one panel contains a list records, and another panel contains a "detailed" view of a single record.  You may want to use the `rad-href` attribute to load the detail view for the currently selected record.
+
+This example involves four files:
+
+UserProfile::
+An Entity class encapsulating a user profile.
+
+SampleListProvider::
+A list provider that will be connected to an EntityList for displaying a list of profiles.
+
+MasterDetailView.xml::
+The Master view that contains the list of profiles on the left, and contains a a container to display the profile details of the currently-selected profile on the right.
+
+DetailView.xml::
+The view for displaying profile details.
+
+.UserProfile.java - A model for user profiles.
+[source,java]
+----
+package com.codename1.rad.sampler.models;
+
+import com.codename1.rad.annotations.RAD;
+import com.codename1.rad.models.Entity;
+import com.codename1.rad.models.Tag;
+import com.codename1.rad.schemas.Person;
+
+@RAD
+public interface UserProfile extends Entity {
+    public static final Tag name = Person.name;
+    public static final Tag photoUrl = Person.thumbnailUrl;
+    public static final Tag email = Person.email;
+
+    @RAD(tag="name")
+    String getName();
+    void setName(String name);
+
+    @RAD(tag="photoUrl")
+    String getPhotoUrl();
+    void setPhotoUrl(String url);
+
+    @RAD(tag="email")
+    String getEmail();
+    void setEmail(String email);
+}
+----
+
+.SampleListProvider.java - A provider for the entity list to populate its rows with user profiles.
+[source,java]
+----
+package com.codename1.rad.sampler.providers;
+
+import com.codename1.io.Log;
+import com.codename1.rad.io.ResultParser;
+import com.codename1.rad.models.AbstractEntityListProvider;
+import com.codename1.rad.models.EntityList;
+import com.codename1.rad.models.EntityListProvider;
+import com.codename1.rad.sampler.models.UserProfile;
+import com.codename1.rad.sampler.models.UserProfileImpl;
+import com.codename1.ui.CN;
+
+import java.io.IOException;
+
+import static com.codename1.ui.CN.scheduleBackgroundTask;
+
+public class SampleListProvider extends AbstractEntityListProvider {
+    @Override
+    public Request getEntities(Request request) {
+
+        EntityList out = new EntityList();
+        {
+            UserProfile profile = new UserProfileImpl();
+            profile.setName("Steve Hannah");
+            profile.setEmail("steve@example.com");
+            out.add(profile);
+        }
+        {
+            UserProfile profile = new UserProfileImpl();
+            profile.setName("Shai Almog");
+            profile.setEmail("shai@example.com");
+            out.add(profile);
+        }
+        {
+            UserProfile profile = new UserProfileImpl();
+            profile.setName("Chen Fishbein");
+            profile.setEmail("chen@example.com");
+            out.add(profile);
+        }
+        request.complete(out);
+        return request;
+    }
+}
+----
+
+.MasterDetailView.xml - The Master view.
+[source,xml]
+----
+<?xml version="1.0"?>
+<splitPane xsi:noNamespaceSchemaLocation="MasterDetailView.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>Master Detail Example</title>
+    <entityList provider="com.codename1.rad.sampler.providers.SampleListProvider.class">
+        <row-template>
+            <button text="java:rowModel.getText(Person.name)" rad-href="#DetailView{rowModel} sel:#DetailContainer"/>
+        </row-template>
+    </entityList>
+    <border name="DetailContainer"/>
+
+</splitPane>
+----
+
+.DetailView.xml - The detail view.
+[source,xml]
+----
+<?xml version="1.0"?>
+<y rad-model="com.codename1.rad.sampler.models.UserProfile" xsi:noNamespaceSchemaLocation="DetailView.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>Details</title>
+    <label>Name: ${Person.name}.text</label>
+    <label>Email: ${Person.email}.text</label>
+</y>
+----
+
+[NOTE]
+====
+For this to work, an instance of `SampleListProvider` class needs to be added as a lookup a controller for the master view.
+
+In this case we added the following snippet in the application controller's `onStartController` method:
+
+[source,java]
+----
+@Override
+protected void onStartController() {
+    super.onStartController();
+    addLookup(new SampleListProvider());
+}
+----
+====
+
+
+Most of this example is just adding context, but the purpose of this example is to demonstrate how the _UserProfile_ model is passed to the _DetailView_ in the `rad-href` attribute:
+
+[source,xml]
+----
+<entityList provider="com.codename1.rad.sampler.providers.SampleListProvider.class">
+    <row-template>
+        <button text="java:rowModel.getText(Person.name)" rad-href="#DetailView{rowModel} sel:#DetailContainer"/>
+    </row-template>
+</entityList>
+----
+
+In our previous `rad-href` examples, we simply provided the name of the destination view. E.g. "#DetailView".  _This_ time we are also specifying a view model for the view:
+
+[source,xml]
+----
+rad-href="#DetailView{rowModel}
+----
+
+In this case `rowModel` is a variable reference to the _view model_ of the current row.  This variable is always present inside a `<row-template>` tag.
+
+TIP: When inside a `<row-template>` tag, the `context.getEntity()` method will also return the `rowModel`.
+
+The general syntax to "pass" a view model to the view in a `rad-href` attribute is to append the model to the view name, wrapped in braces.
+
+TIP: You can also use empty braces `{}` as short-hand for `{context.getEntity()}`.  I.e. in this example we could done `rad-href="#DetailView{}"` and achieved the same result.
+
+It is worth noting here that the `DetailView.xml` view includes a `rad-model="com.codename1.rad.sampler.models.UserProfile"` attribute, meaning that it expects its view model to of type `UserProfile`.
+
+
+=== Specifying an Action Trigger
+
+So far we have discussed the use of the `rad-href` attribute only on the `<button>` component.  In fact any component that includes an `addActionListener(ActionListener)` method will accept a `rad-href` attribute.  The link will be processed when the action event is triggered on the component.
+
+When adding `rad-href` to an EntityView, you can also bind it to a particular action via the `rad-action-trigger` attribute.
+
+== Actions
+
+
+== Scripts
+
