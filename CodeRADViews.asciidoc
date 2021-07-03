@@ -833,7 +833,19 @@ image::images/mater-detail-example.png[]
 
 So far we have discussed the use of the `rad-href` attribute only on the `<button>` component.  In fact any component that includes an `addActionListener(ActionListener)` method will accept a `rad-href` attribute.  The link will be processed when the action event is triggered on the component.
 
-When adding `rad-href` to an EntityView, you can also bind it to a particular action via the `rad-action-trigger` attribute.
+When adding `rad-href` to an EntityView, you can also bind it to a particular action via the `rad-action-trigger` attribute.  As an example, consider the `<twtsearchButton>` component that defines the "SEARCH_ACTION" category to allow controllers to respond to when the button is pressed:
+
+[source,xml]
+----
+<twtsearchButton
+    rad-href="#SearchForm"
+    rad-href-trigger="TWTSearchButton.SEARCH_ACTION"
+/>
+----
+
+In this case, when the `SEARCH_ACTION` is triggered in the `twtsearchButton`, it will link to the _SearchForm_ view.
+
+
 
 == Actions
 
