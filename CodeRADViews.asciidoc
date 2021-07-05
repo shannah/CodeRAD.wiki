@@ -846,9 +846,310 @@ When adding `rad-href` to an EntityView, you can also bind it to a particular ac
 In this case, when the `SEARCH_ACTION` is triggered in the `twtsearchButton`, it will link to the _SearchForm_ view.
 
 
-
+[#view-actions]
 == Actions
 
+TIP: See link:CodeRADActions[] for an introduction to Actions
+
+You can bind actions to some components using the `<bind-action>` tag.  For example, to bind an action to a buttton, you can place the `<bind-action>` tag inside the `<button>` tag as follows:
+
+[source,xml]
+----
+<button>
+    <bind-action category="SOME_CATEGORY"/>
+</button>
+----
+
+The `category` attribute should contain a java expression that resolves to an `ActionNode.Category` object.  A common pattern is to define the action categories supported by the view inside the view itself using the `<define-category>` tag. E.g.
+
+[source,xml]
+----
+<define-category name="LOGIN_ACTION"/>
+
+...
+
+<button><bind-action category="LOGIN_ACTION"/></button>
+----
+
+The `<define-category>` tag, here, will create an `ActionNode.Category` in our View like with a signature like:
+
+[source,java]
+----
+public static final ActionNode.Category LOGIN_ACTION = new ActionNodel.Category("LOGIN_ACTION");
+----
+
+So that the `category="LOGIN_ACTION"` in the `<bind-action>` tag is referring to this variable.
+
+IMPORTANT: If you do not register any actions in this category, the button will not be rendered in the view at all.
+
+You would then register an action in the `LOGIN_ACTION` category in the `initControllerActions()` method of one of your controllers.  E.g.:
+
+[source,java]
+----
+public void initControllerActions() {
+    super.initControllerActions();
+    ActionNode.builder()
+        .label("Login")
+        .addToController(this, MyView.LOGIN_ACTION, evt -> {
+            evt.consume();
+            // Handle the the button click event here.
+        });
+}
+----
+
+=== Which Components Support `<bind-action>`?
+
+You can add `<bind-action>` as a child of _any_ component, but the behaviour will vary depending on the component type.  The expected behaviour is:
+
+. The component class must either include an `addActionListener(ActionListener)` method or specify an alternative trigger mechanism using the `on` attribute.  If the `on` attribute is specified, then it will look for a method on the component class named `add{on}Listener()` where `{on}` is the value of the `on` attribute.  E.g. `on="action"` woudl be equivalent to the default behaviour of expecting an `addActionListener()` method.
++
+This `addXXXListener` method will be used to attach the event listener which will trigger the action event, which will be dispatched to the controller hierarchy.
+. If the component is a `<button>`, `<multiButton>`, or subclass thereof, the action will also be bound to certain properties of the component such as _label_, _icon_, _enabled_, _visible_, etc...  This is to allow the controller to control things like the label, style, and state of the button.
+
+TIP: See the link:Buttons[] component also, which renders multiple actions in an action category as a menu of buttons.
+
+=== Default Action Handler
+
+When the action is triggered, it will dispatch an `ActionNode.ActionEvent` action to the controller hierarchy.  If it is not consumed by any of the controllers, then the action can be processed by a default handler that is defined in the text content of the bind action.  E.g.
+
+[source,xml]
+----
+<button>
+    <bind-action category="CLICKED_ACTION">
+        System.out.println("This action was not handled by any controller.");
+    </bind-action>
+</button>
+----
+
+The contents of the action work like a `<script>` tag, with Java code embedded directly.  This code is run inside the _action_ listener.  This handler has access to two variables in addition to the usual ones:
+
+it::
+A reference to the component that wraps the `<bind-action>` tag.  In the above example, it would be a `Button` object.
+
+event:: The `ActionNode.ActonEvent` object.
+
+=== Default Labels and Icons
+
+For `Button` and `MultiButton` objects, the action will override the _label_ and _icon_ properties if the action defines them.  You can still specify _label_ and _icon_ properties on the button, however, and they will be used still if the bound action doesn't explicitly define these properties.
+
+e.g.
+
+[source,xml]
+----
+<button text="Click Me">
+    <bind-action category="CLICK_ACTION"/>
+</button>
+----
+...
+
+[source,java]
+----
+ActionNode.builder().label("Don't click me")
+    .addToController(this, CLICK_ACTION, evt -> {});
+----
+
+In the above example, the button text would be "Don't click me", because the action explicitly set the label.  However if we change the action definition to the following:
+
+[source,java]
+----
+ActionNode.builder()
+    .addToController(this, CLICK_ACTION, evt -> {});
+----
+
+then the button label would be "Click Me", as specified by the `text` attribute of the button.
 
 == Scripts
+
+The `<script>` tag allows you to embed Java source code directly into the view to be executed at the time that its parent component is created.  This should be used sparingly is it breaks the philosophy of MVC, which dictates that logic should be in the controller.
+
+[source,xml]
+----
+<textField>
+    <script><![CDATA[
+        it.addActionListener(evt -> {
+            System.out.println("Text field text is "+it.getText());
+        });
+        System.out.println("Creating textfield "+it);
+    ]]></script>
+</textField>
+----
+
+=== Execution Environment
+
+TIP: Java expressions in XML attributes have access to the same execution environment that is described in this section.
+
+The script execution environment includes one special variable `it` that contains a reference to the parent component.  In the above example, `it` refers to the `TextField` object created by the `<textField>` tag.
+
+The following variables are also available:
+
+boolean rowFocused::
+If inside a `<row-template>` tag, this refers to whether the current row is focused or not.
+
+int rowIndex::
+If inside a `<row-template>` tag, this refers to the row index (zero-based).
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/models/EntityList.html[EntityList] rowList::
+If inside a `<row-template>` tag, this refers to the parent `EntityList` component.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/models/Entity.html[Entity] rowModel::
+If inside a `<row-template>` tag this refers to the view model for the current row.  Otherwise it will be null.
+
+boolean rowSelected::
+If inside a `<row-template>` tag, this indicates whether the row being rendered is selected or not.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/ui/EntityView.html[EntityView] rowView::
+If inside a `<row-template>`, this will refer to the `EntityView` for the current row.  Otherwise it will be null.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/ui/EntityView.html[EntityView] view::
+If inside a `<row-template>`, this will refer to the `EntityView` for the current row.  Otherwise this will refer to the view itself.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/ui/ViewContext.html[ViewContext] context::
+The view context at the location of the `<script>` tag.  This context will include the view model and controller of the nearest parent that specifies it.  E.g. If inside a `<row-template>` tag, then this context will include the row model, rather than the root view model.  If a parent tag specifies the `view-controller` attribute, then the context will have this controller instead of the root view's controller.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/FormController.html[FormController] formController::
+A reference to the FormController object for the view.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/ApplicationController.html[ApplicationController] applicationController::
+A reference to the application controller object.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/ViewController.html[ViewController] viewController::
+A reference to the view controller to the nearest view controller at the location of the `<script>` tag.  Equivalent to `context.getController()`.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/AppSectionController.html[AppSectionController] sectionController::
+A reference to the app section controller.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/FormController.html[FormController] parentFormController::
+A reference to the parent form controller for the current form.  May be null.
+
+==== Referencing Components in View
+
+You can reference components from a script if they have a `rad-var` attribute.
+
+[source,xml]
+----
+<label rad-var="currentTime"/>
+<button text="Update time">
+    <script><![CDATA[
+        it.addActionListener(evt -> {
+            currentTime.setText(new java.util.Date().toString());
+        });
+    ]]></script>
+</button>
+----
+
+== Attaching Custom View Controllers
+
+You can attach a custom view controller to any component via the `view-controller` attribute.  If you want to attach actions to the view, the recommended approach is to create a custom view controller class, and reference it in the `view-controller` attribute of the root tag of the view.
+
+.MyView.xml
+[source,xml]
+----
+<?xml version="1.0" ?>
+<y view-controller="com.example.myapp.controllers.MyViewViewController">
+    <title>My View</title>
+</y>
+----
+
+.MyViewViewController.java
+[source,java]
+----
+package com.example.myapp.controllers;
+
+import com.codename1.rad.controllers.Controller;
+import com.codename1.rad.controllers.ViewController;
+import com.codename1.rad.nodes.ActionNode;
+import com.codename1.rad.sampler.CustomViewControllerSample;
+import com.codename1.rad.schemas.Person;
+//...
+
+public class MyViewViewController extends ViewController {
+    /**
+     * Creates a new ViewController with the given parent controller.
+     *
+     * @param parent
+     */
+    public MyViewViewController(Controller parent) {
+        super(parent);
+    }
+
+
+    @Override
+    protected void initControllerActions() {
+        super.initControllerActions();
+        //...
+    }
+}
+
+----
+
+TIP: If you specify the `view-controller` attribute, then `viewController` and `context.getController()` will return a reference to this view-controller instances in java expressions and script tags inside this tag.
+
+
+== Embedding Other Views
+
+When embedding other views (or any `EntityView` subclass) in your view, you should specify a view model for the view using the `view-model` attribute.  You can optionally use the special "new" value here, to direct the view to create a new instance of its preferred view model here.
+
+As an example, consider the following view:
+
+.DetailView.xml
+[source,xml]
+----
+<?xml version="1.0"?>
+<y rad-model="com.codename1.rad.sampler.models.UserProfile" xsi:noNamespaceSchemaLocation="DetailView.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>Details</title>
+    <label>Name: ${Person.name}.text</label>
+    <label>Email: ${Person.email}.text</label>
+</y>
+----
+
+We can embed this view in another view in a few different ways.  The following view, _EmbeddedDetailsViews_ demonstrates a few of these:
+
+[source,xml]
+----
+<?xml version="1.0" ?>
+<y xsi:noNamespaceSchemaLocation="EmbeddedDetailViews.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <import> <1>
+        import com.codename1.rad.sampler.models.*;
+        import com.codename1.rad.sampler.providers.*;
+    </import>
+    <title>Embedded Detail Views</title>
+    <var name="user1" type="UserProfile"/> <2>
+    <var name="user2" type="UserProfile"/>
+    <script>
+        user1 = new UserProfileImpl(); <3>
+        user2 = new UserProfileImpl();
+        user1.setName("Steve");
+        user2.setName("Shai");
+    </script>
+    <label>Detail View for user1</label>
+    <detailView view-model="user1"/> <4>
+
+    <label>Detail View for user2</label>
+    <detailView view-model="user2"/> <5>
+
+    <label>DetailView embedded in list view</label>
+    <entityList provider="SampleListProvider.class">
+        <row-template>
+            <!-- We explicitly reference the "rowModel" as the view-model here -->
+            <detailView view-model="rowModel"/> <6>
+        </row-template>
+    </entityList>
+
+    <label>DetailView embedded in list view 2</label>
+    <entityList provider="SampleListProvider.class">
+        <row-template>
+            <!-- This demonstrates dependency injection as the rowModel will be used
+                as the view model implicitly here. -->
+            <detailView /> <7>
+        </row-template>
+    </entityList>
+</y>
+----
+<1> We import some model and provider classes that can be used for the view model of _DetailView_.
+<2> We use `<var>` tags to explicitly define variables to hold a couple of `UserProfile` models.
+<3> We create a couple of `UserProfile` models inside a `<script>` tag.
+<4> We use the `UserProfile` in the `user1` variable as the `view-model` for a DetailView.
+<5> We use the `UserProfile` in the `use2` variable as the `view-model` for another DetailView.
+<6> We create a _DetailView_ inside an EntityList row template, explicitly passing the `rowModel` as the view model.  We used the `SampleListProvider.class` which is an EntityListProvider defined in a controller.
+<7> We create a _DetailView_ inside an EntityList row template, implicitly passing the current row model via dependency injection.
 

@@ -1,3 +1,99 @@
 = Actions
 
+TIP: The https://shannah.github.io/CodeRAD/manual/#adding-actions[Adding actions] section in the _Getting Started_ tutorial provides a good introduction to actions.  That is a good place to start, if you are new to actions.  This page is intended to serve more as reference documentation.
+
+Actions provide a mechanism for controllers to inject custom functionality into a view. When a view is created, it can query the controller hierarchy for actions in designated categories, and it can use found actions in a variety of ways.  It may render actions as buttons or menu items.  Some actions it might not render visually, but may still use it to dispatch events through the action when certain conditions occur.
+
+The following figure shows the approximate logic flow when rendering the `<buttons>` component with actionCategory _TWEET_ACTIONS_.
+
 image::images/ActionsFlow1.png[]
+<1> It looks in the nearest view controller for actions in the _TWEET_ACTIONS_ category.
+<2> Then it checks ViewController's parent controller - in this case, a _FormController_ for actions in the TWEET_ACTIONS category.
+<3> Then it checks the ApplicationController.
+<4> It compiles all of matching actions and returns them to the view.
+<5> The view renders the actions as a menu.
+
+NOTE: This diagram has an error.  The `category` attribute should be `actionCategory`.  I.e. `<buttons actionCategory="TWEET_ACTIONS"/>`
+
+== Action Categories
+
+An action catgory is a marker that designates an action, or set of actions to be used in a certain context by a view.  Typically the view will define the categories that it wants to use, and how it wants to use them.  For example, a view might define a category named "OVERFLOW_MENU", with the intention of creating an overflow menu of any actions that the controller defines in that category.  The controller would then register one or more actions in the OVERFLOW_MENU category.  When the view is constructed, it will query the controller for actions in the OVERFLOW_MENU category, and render them as a menu.
+
+You can define action categories directly in a view using the `<define-category>` tag, for convenience.  This will generate a public static final field in the View class.  E.g. the following tag:
+
+[source,xml]
+----
+<define-category name="OVERFLOW_MENU"/>
+----
+
+will generate something like the following in the java class:
+
+[source,java]
+----
+public static final ActionNode.Category OVERFLOW_MENU = new ActionNode.Category();
+----
+
+You don't need to define your categories in this way.  You could also define them directly in Java.  Categories should be implemented as `static final` variables, and should be accessible to both views and controllers.  They don't have any functionality of their own.  They are essentially markers whose sole use is for grouping and selecting actions.
+
+TIP: See https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/nodes/ActionNode.Category.html[Category javadocs].
+
+== Binding Actions in the View
+
+See link:CodeRADViews#view-actions[Actions] in CodeRAD views for examples of binding Actions in the view.
+
+See also https://shannah.github.io/CodeRAD/manual/#adding-actions[Adding actions] in the _Getting Started_ tutorial.
+
+== Creating and Registering Actions
+
+Actions should be created and registered inside the `initControllerActions()` method of the controller.  If you want the action to be available to _all_ parts of the app, then you may add it in the application controller.  If it should only be used on a particular view, then it may be more appropriate to add it to a more specific controller for that view.
+
+You should use the https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/nodes/ActionNode.html#builder--[ActionNode.builder()] method to create a new https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/nodes/ActionNode.Builder.html[ActionNode.Builder].
+
+You can use methods like https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/nodes/ActionNode.Builder.html#label-java.lang.String-[`label(String)`], https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/nodes/ActionNode.Builder.html#icon-com.codename1.ui.Image-[`icon(Image)`] to configure how you want the action to be rendered in the view.
+
+Once the action is configured, you can register it in a particular category, and add a _listener_ to handle related events via the https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/nodes/ActionNode.Builder.html#addToController-com.codename1.rad.controllers.Controller-com.codename1.rad.nodes.ActionNode.Category-com.codename1.ui.events.ActionListener-[`addToController(Controller, Category, ActionListener)`] method.
+
+.A view controller that registers an action.
+[source,java]
+----
+package com.codename1.rad.sampler.controllers;
+
+import com.codename1.rad.controllers.Controller;
+import com.codename1.rad.controllers.ViewController;
+import com.codename1.rad.nodes.ActionNode;
+import com.codename1.rad.sampler.CustomViewControllerSample;
+import com.codename1.rad.schemas.Person;
+import com.codename1.ui.Dialog;
+
+public class SampleViewController extends ViewController {
+    /**
+     * Creates a new ViewController with the given parent controller.
+     *
+     * @param parent
+     */
+    public SampleViewController(Controller parent) {
+        super(parent);
+    }
+
+
+    @Override
+    protected void initControllerActions() {
+        super.initControllerActions();
+        ActionNode.builder()
+                .label("Submit")
+                .addToController(this, CustomViewControllerSample.SAMPLE_ACTION, evt -> {
+                    evt.consume();
+                    Dialog.show("Received in "+getClass().getName(), "Name is "+evt.getEntity().getText(Person.name), "OK", null);
+                });
+    }
+}
+
+----
+
+See https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/nodes/ActionNode.Builder.html[ActionNode.Builder javadocs].
+
+== See Also
+
+https://shannah.github.io/CodeRAD/manual/#adding-actions[Adding Actions]::
+Section from the _Getting Started_ tutorial on adding actions.
+

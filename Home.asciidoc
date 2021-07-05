@@ -95,6 +95,9 @@ Renders a property as a TextField.
 
 == Other UI Components
 
+link:Buttons[]::
+Renders one or more actions in a menu where each menuiten is represented by a button.
+
 link:CollapsibleHeader[CollapsibleHeaderContainer] `<collapsibleHeader>`::
 A pane that includes a title bar that will hide when scrolling down the page, and reveal when scrolling back up the page.
 
