@@ -36,10 +36,7 @@ Renders a list of entities.
 link:LabelEntityView[LabelEntityView `<labelEntityView>`]::
 Renders an entity in a label.
 
-MultiButtonEntityView `<multiButtonEntityView>`::
-Renders an entity in a MultiButton.
-
-ProfileAvatarsTitleComponent `<profileAvatarsTitleComponent>`::
+link:ProfileAvatarsTitleComponent[ProfileAvatarsTitleComponent `<profileAvatarsTitleComponent>]`::
 Renders a set of user profile avatars in a title component.
 
 ProfileAvatarView `<profileAvatarView>`::
