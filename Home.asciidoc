@@ -12,10 +12,10 @@ link:Introduction[Introduction to CodeRAD]
 
 . link:CodeRADViews[Views]
 . link:CodeRADModels[Models]
-. Controllers
+. link:Controllers[]
 . link:CodeRADActions[Actions]
 . link:CodeRADEvents[Events]
-. Tags
+. link:Tags[]
 
 == Getting Started
 
@@ -27,10 +27,10 @@ https://shannah.github.io/CodeRAD/javadoc[Latest Javadoc]
 
 == EntityViews
 
-Buttons `<buttons>`::
+link:Buttons[Buttons `<buttons>`]::
 Renders a menu of buttons based on the actions in an action category.
 
-EntityListView `<entityList>`::
+link:EntityListView[EntityListView `<entityList>`]::
 Renders a list of entities.
 
 LabelEntityView `<labelEntityView>`::
@@ -95,8 +95,6 @@ Renders a property as a TextField.
 
 == Other UI Components
 
-link:Buttons[]::
-Renders one or more actions in a menu where each menuiten is represented by a button.
 
 link:CollapsibleHeader[CollapsibleHeaderContainer] `<collapsibleHeader>`::
 A pane that includes a title bar that will hide when scrolling down the page, and reveal when scrolling back up the page.

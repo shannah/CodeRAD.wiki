@@ -67,7 +67,7 @@ Views are the visual components comprising what the user sees on the screen.
 link:CodeRADActions[Actions]::
 Actions allow the controller to inject buttons and menus in the view, in a loosely-coupled way.
 
-link:Events[Events]::
+link:CodeRADEvents[Events]::
 Events provide a loosely-coupled link between different parts of the app.  Events may be dispatched from the view, and handled by the controller.
 
 link:Tags[Tags]::

@@ -31,8 +31,115 @@ The most common type of event is one that is triggered by an Action.  CodeRAD pr
 
 == Handling Events
 
-TODO
+TIP: This section describes handling events that do _not_ originate from an action.  For action event handling see link:CodeRADActions[Actions].
+
+The most direct way to handle events is to override the https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/Controller.html#actionPerformed-com.codename1.rad.controllers.ControllerEvent-[actionPerformed()] method of a controller.  A typical pattern is to check for a particular type of event, and then handle it.
+
+The following is a sample from the Tweetapp demo's application controller:
+
+[source,java]
+----
+public void actionPerformed(ControllerEvent evt) {
+
+    with(evt, StartEvent.class, startEvent -> {
+        if (!startEvent.isShowingForm()) {
+            startEvent.setShowingForm(true);
+            if (lookup(TweetAppClient.class).isLoggedIn()) {
+                new HomePageController(this).show();
+            } else {
+                new WelcomePageController(this).show();
+            }
+        }
+
+    });
+    super.actionPerformed(evt);
+}
+----
+
+TIP: This snippet uses the https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/util/NonNull.html#with-java.lang.Object-java.lang.Class-com.codename1.util.SuccessCallback-[NonNull.with()] method, which checks if the _evt_ object is an instance of _StartEvent_, and, if so, calls the provided callback.
+
+In the above snippet, we handle the https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/ApplicationController.StartEvent.html[StartEvent], which is triggered when the app starts or resumes from the background.
+
+IMPORTANT: Notice that the call to `super.actionPerformed(evt)` occurrs at the _end_ of the method.  This ensures that we process the event before it is propagated up to the parent controller in the hierarchy.
+
+You can also handle events using the https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/Controller.html#addEventListener-com.codename1.ui.events.ActionListener-[addEventListener()] method.
+
+For example, we could rewrite the above snippet without overriding the `actionPerformed()` method as follows:
+
+[source,java]
+----
+@protected
+void onStartController() {
+    // The onStartController() method is run when the controller
+    // is started.  This is a good place to add event listeners.
+    super.onStartController();
+
+
+    this.addEventListener(evt -> {
+        with(evt, StartEvent.class, startEvent -> {
+            if (!startEvent.isShowingForm()) {
+                startEvent.setShowingForm(true);
+                if (lookup(TweetAppClient.class).isLoggedIn()) {
+                    new HomePageController(this).show();
+                } else {
+                    new WelcomePageController(this).show();
+                }
+            }
+
+        });
+    });
+}
+----
+
+TIP: In the above snippet we override the https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/Controller.html#onStartController--[`onStartController()`] method of the controller, which is run when the component is started.  This is a good place to add things like event listeners.
+
 
 == Dispatching Events
 
-TODO
+The easiest way to dispatch an event is using the https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/ActionSupport.html#dispatchEvent-com.codename1.ui.events.ActionEvent-[ActionSupport.dispatchEvent()] method.  This method will use the event _source_ to determine the target _Controller_ for the event, and deliver it there.  Once delivered to the Controller, the event will be processed and propagated up the hierarchy until it is either consumed or it reaches the top.
+
+.**Example**: a "back" button that will dispatch a https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/FormController.FormBackEvent.html[FormBackEvent], which will be handled by the nearest FormController to navigate "back" to the previous/parent form.
+[source,java]
+----
+Button back = new Button();
+FontImage.setIcon(back, FontImage.MATERIAL_ARROW_BACK_IOS, -1);
+titleBar.add(BorderLayout.WEST, back);
+back.addActionListener(evt->{
+    evt.consume();
+    ActionSupport.dispatchEvent(new FormController.FormBackEvent(back));
+});
+----
+
+== Available Event Types
+
+The event system is extensible, and is intended to make it easy to add your own event types.  See the https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/ControllerEvent.html[ControllerEvent javadocs] for a list of core event types.  They are listed in the _Direct known subclasses_.
+
+Some common core event types include:
+
+=== ApplicationControllerEvents
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/ApplicationController.InitEvent.html[InitEvent]::
+Triggered when the app is first launched.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/ApplicationController.StartEvent.html[StartEvent]::
+Triggered when the app is launched (after the InitEvent), or resumed (i.e. returns from the background).
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/ApplicationController.StopEvent.html[StopEvent]::
+Triggered when the app is stopped or paused (sent to background).
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/ApplicationController.DestroyEvent.html[DestroyEvent]::
+Triggered when the app is destroyed.
+
+
+=== FormController Events
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/FormController.FormBackEvent.html[FormBackEvent]::
+Triggered when a "back" button is pressed.  This is handled by the nearest FormController to the event site.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/FormController.FormShownEvent.html[FormShownEvent]::
+Triggered when the FormController's Form is shown.
+
+=== AppSectionController Events
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/AppSectionController.ExitSectionEvent.html[ExitSectionEvent]::
+Triggered when request is made to "exit" the current section of the app.  Typically in response to a button.  This is handled by the AppSectionController, and usually navigates back to the nearest FormController that is a parent of the AppSection.

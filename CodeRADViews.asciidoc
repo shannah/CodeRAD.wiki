@@ -1153,3 +1153,6 @@ We can embed this view in another view in a few different ways.  The following v
 <6> We create a _DetailView_ inside an EntityList row template, explicitly passing the `rowModel` as the view model.  We used the `SampleListProvider.class` which is an EntityListProvider defined in a controller.
 <7> We create a _DetailView_ inside an EntityList row template, implicitly passing the current row model via dependency injection.
 
+== Slots
+
+TODO

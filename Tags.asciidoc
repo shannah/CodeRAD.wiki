@@ -1,1 +1,3 @@
 = Tags
+
+See https://shannah.github.io/CodeRAD/manual/#entities-properties-schemas-tags[Entities, Properties, Schemas, and Tags] in the CodeRAD Developer's guide for an introduction to CodeRAD tags.

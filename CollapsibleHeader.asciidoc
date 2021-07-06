@@ -1,4 +1,7 @@
-= CollapsibleHeader
+= CollapsibleHeaderContainer
+
+`<collapsibleHeader>`
+• https://shannah.github.io/CodeRAD/javadoc/ca/weblite/shared/components/CollapsibleHeaderContainer.html[javadoc]
 
 == Synopsis
 
