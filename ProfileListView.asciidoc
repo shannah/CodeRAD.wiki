@@ -35,13 +35,12 @@ Triggered when user clicks on a row.
     <title>ProfileListView</title>
     <import>
         import com.codename1.rad.sampler.providers.*;
+        import com.codename1.rad.sampler.models.*;
     </import>
 
     <profileListView provider="SampleListProvider.class"/>
 
-    <import>
-        import com.codename1.rad.sampler.models.*;
-    </import>
+
     <var name="profiles" type="EntityList"/>
     <script>
         /* NOTE: Creating the model here only for simplicity of sample.
