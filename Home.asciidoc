@@ -42,7 +42,7 @@ Renders a set of user profile avatars in a title component.
 link:ProfileAvatarView[ProfileAvatarView `<profileAvatarView>`]::
 A view that shows a profile's avatar filled in a circle.
 
-ProfileListView `<profileListView>`::
+link:ProfileListView[ProfileListView `<profileListView>`]::
 A list view that can show a list of profiles.
 
 TabsEntityView `<tabsEntityView>`::
