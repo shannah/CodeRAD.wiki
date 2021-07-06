@@ -39,7 +39,7 @@ Renders an entity in a label.
 link:ProfileAvatarsTitleComponent[ProfileAvatarsTitleComponent `<profileAvatarsTitleComponent>]`::
 Renders a set of user profile avatars in a title component.
 
-ProfileAvatarView `<profileAvatarView>`::
+link:ProfileAvatarView[ProfileAvatarView `<profileAvatarView>`]::
 A view that shows a profile's avatar filled in a circle.
 
 ProfileListView `<profileListView>`::
