@@ -4,6 +4,23 @@
 
 • https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/propertyviews/PickerPropertyView.html[javadoc]
 
+.String picker
+image:images/StringPIckerPopup.png[]
+
+.Date picker
+image:images/DatePickerPopup.png[]
+
+image:images/DateTimePickerPopup.png[]
+
+.TimePicker
+image:images/TimePickerPopup.png[]
+
+.DurationPicker
+image:images/DurationPickerPopup.png[]
+
+.CalendarPicker
+image:images/CalendarPickerFieldAndPopup.png[]
+
 == Synopsis
 
 Binds a https://www.codenameone.com/javadoc/com/codename1/ui/spinner/Picker.html[Picker] component to a view model property.
