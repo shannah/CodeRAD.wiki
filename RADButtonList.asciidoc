@@ -1,0 +1,126 @@
+= ButtonListPropertyView
+
+`<radButtonList>` • https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/propertyviews/ButtonListPropertyView.html[javadoc]
+
+== Synopsis
+
+A binding wrapper for https://www.codenameone.com/javadoc/com/codename1/components/ButtonList.html[ButtonList] subclasses such as https://www.codenameone.com/javadoc/com/codename1/components/CheckBoxList.html[CheckBoxList], https://www.codenameone.com/javadoc/com/codename1/components/RadioButtonList.html[RadioButtonList], and https://www.codenameone.com/javadoc/com/codename1/components/SwitchList.html[SwitchList].  This allows us to bind the _selections_ in a ButtonList with property in the ViewModel.
+
+== Usage
+
+Unlike other `<rad*>` components, this component must include the actual ButtonList being bound as a child tag.  E.g:
+
+.A radButtonList binding the selections of its child `checkBoxList` to the _favColors_ property of the view model.
+[source,xml]
+----
+<!-- define a favColors property on the view model of type
+    List -->
+<define-tag name="favColors" type="java.util.List" initialValue="new"/>
+
+<!-- Create a checkbox list to select entries in the favColors prop -->
+<radButtonList tag="favColors">
+    <checkBoxList multiSelectModel="csv:Red, Green, Blue"/>
+</radButtonList>
+----
+
+TIP: The above example uses the `csv:` prefix for the `multiSelectModel` property.  This will cause the values to be interpreted as CSV (comma-separated-value strings), and will convert it into a `ListModel`.  The `csv:` prefix can be used in attributes expecting `String[]` or `ListModel`.
+
+
+== Attributes
+
+tag::
+References the https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/models/Tag.html[Tag] for the property of the view model that it should be bound to.
+
+== View Model
+
+The bound property needs to be compatible with the row-type of the list model of the https://www.codenameone.com/javadoc/com/codename1/components/ButtonList.html[ButtonList].
+
+For https://www.codenameone.com/javadoc/com/codename1/ui/list/MultipleSelectionListModel.html[MultipleSelectionListModel]s (e.g. CheckBoxList and SwitchList models), the bound property should be able to hold multiple values.  E.g. it needs to be a `Collection` or `EntityList` type.
+
+For _single_ selection https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel]s (e.g. RadioButtonList), then bound property should match the row-type of the button list model.  E.g. If the ButtonList model includes Strings, then the bound property should be of type `String`.  If the ButtonList model includes `Entity` objects, then the bound property should be of type `Entity`.
+
+== Examples
+
+=== CheckBoxList
+
+[source, xml]
+----
+<define-tag name="favColors" type="java.util.List" initialValue="new"/>
+
+<!-- A checkboxlist bound to a list property -->
+<radButtonList tag="favColors">
+    <checkBoxList multiSelectModel="csv:Red, Green, Blue"/>
+</radButtonList>
+----
+
+image::images/CheckBoxList.png[]
+
+=== CheckBoxList With Entities
+
+[source,xml]
+----
+<!-- To create a ListModel with entities we construct an EntityList
+    in a <script> tag.  This is bad form - just used here for clarity.
+-->
+
+<!-- Define a variable to hold the profiles EntityList which we
+    will use for the ListModel -->
+<var name="profiles" type="EntityList"/>
+<script>
+    profiles = new EntityList();
+    for (String name : new String[]{"Steve", "Shai", "Chen", "Lois", "Clark", "Rogue"}) {
+        UserProfile profile = new UserProfileImpl();
+        profile.setName(name);
+        profiles.add(profile);
+    }
+</script>
+
+<!-- Define a view model property to old the selected favourite profiles
+    -->
+<define-tag name="favProfiles" type="EntityList" initialValue="new"/>
+<radButtonList tag="favProfiles">
+    <!-- CheckBoxList with the profiles as its listmodel -->
+    <checkBoxList model="profiles.toMultipleSelectionListModel()"/>
+</radButtonList>
+----
+
+image::images/CheckBoxList2.png[]
+
+=== SwitchList
+
+[source, xml]
+----
+<define-tag name="favColors" type="java.util.List" initialValue="new"/>
+
+<!-- A switchlist bound to a list property -->
+<radButtonList tag="favColors">
+    <switchList multiSelectModel="csv:Red, Green, Blue"/>
+</radButtonList>
+----
+
+image::images/SwitchList.png[]
+
+=== RadioButtonList
+
+[source,xml]
+----
+<define-tag name="favCartoonCharacter"/>
+<radButtonList tag="favCartoonCharacter">
+    <radioButtonList model="csv:Wolverine, Optimus Prime, Bugs Bunny"/>
+</radButtonList>
+----
+
+image::images/RadioButtonList.png[]
+
+=== SwitchList with BoxLayout.y()
+
+[source,xml]
+----
+<define-tag name="favColors" type="java.util.List" initialValue="new"/>
+
+<radButtonList tag="favColors">
+    <switchList multiSelectModel="csv:Red, Green, Blue" layout="BoxLayout.y()"/>
+</radButtonList>
+----
+
+image::images/SwitchList-BoxLayout-y.png[]
