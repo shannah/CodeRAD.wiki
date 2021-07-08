@@ -130,8 +130,14 @@ A placeholder that can be inserted into a View, that will be filled at activatio
 
 You can use _any_ Codename One component in a RAD view, but we have included some dedicated Wiki pages for some of these core components to demonstrate their usage within CodeRAD.
 
+link:CheckBoxList[CheckBoxList `<checkBoxList>`]::
+A list of checkboxes
+
 link:Picker[Picker `<picker>`, `<stringPicker>`, `<datePicker>`, `<dateTimePicker>`, `<timePicker>`, `<calendarPicker>`, `<durationPicker>`, `<durationHoursPicker>`, `<durationMinutesPicker>`]::
 The Picker component.
+
+link:RadioButton[RadioButton `<radioButton>`]::
+The RadioButton component.
 
 == Models
 

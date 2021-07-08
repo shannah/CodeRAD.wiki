@@ -1,0 +1,86 @@
+= CheckBoxList
+
+`<checkBoxList>` • https://www.codenameone.com/javadoc/com/codename1/components/CheckBoxList.html[javadoc]
+
+== Synopsis
+
+A group of checkboxes using a ListModel for the options.
+
+== Usage
+
+[source,xml]
+----
+<checkBoxList model="..."/>
+----
+
+== Attributes
+
+All mutable properties of the CheckBoxList class have a corresponding attribute.  In addition, the following XML attributes are available.  See https://www.codenameone.com/javadoc/com/codename1/components/CheckBoxList.html[javadoc].
+
+TIP: The `model` attribute is required, as it supplies the list model that is used to populate the list of checkboxes.
+
+buttonUiid::
+The style to use for the individual CheckBoxes.
+
+model::
+The MultipleSelectionListModel to use as the list model for this list.  You can supplie a list of strings using the "csv:" prefix, and it will automatically convert them into an appropriate model.  You can also use the `EntityList.toMultipleSelectionListModel()` to convert an entity list into a view model.
+
+toggle::
+`true|false`.  Sets the checkbox to be a toggle button instead of a checkbox.
+
+== Example 1: A simple checkbox list
+
+[source,xml]
+----
+<checkBoxList model="csv:Red, Green, Blue"/>
+----
+
+image:images/CheckBoxList.png[]
+
+== Example 2: Toggle Buttons
+
+[source,xml]
+----
+<checkBoxList toggle="true" model="csv:Red, Green, Blue"/>
+----
+
+image::images/CheckBoxList-toggle.png[]
+
+== Example 3: Toggle Buttons with Custom UIIDs
+
+[source,xml]
+----
+<checkBoxList toggle="true"
+    buttonUiid="MyToggleButton"
+    model="csv:Red, Green, Blue"
+/>
+----
+
+.theme.css
+[source,css]
+----
+MyToggleButton {
+    cn1-derive: Button;
+    margin: 1mm;
+    background-color: #cccccc;
+    border-radius: 2mm;
+    padding: 0.5rem;
+    border: 1px solid gray;
+    color: gray;
+}
+
+MyToggleButton.pressed {
+    background-color: blue;
+    color: white;
+}
+----
+
+image::images/CheckBoxList-buttonUiid.png[]
+
+
+
+
+== See Also
+
+. link:RADButtonList[] - Can be used to bind the `<checkboxList>` to a view property.
+. https://www.codenameone.com/javadoc/com/codename1/components/CheckBoxList.html[CheckBoxList javadoc]
