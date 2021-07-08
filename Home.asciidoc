@@ -56,19 +56,13 @@ Renders a property as a ButtonList
 link:CheckBoxPropertyView[CheckBoxPropertyView `<radCheckBox>`]::
 Renders a property as a CheckBox.
 
-ComboBoxPropertyView `<radComboBox>`::
+link:ComboBoxPropertyView[ComboBoxPropertyView `<radComboBox>`]::
 Renders a property as a ComboBox
-
-HTMLComponentPropertyView `<radhtmlComponent>`::
-Renders a property as an HTMLComponent
 
 ImageContainerPropertyView `<radImageContainer>`::
 Renders a property as an ImageContainer.
 
-LabelPropertyView `<radLabel>`::
-Renders a property as a Label.
-
-PickerPropertyView `<radPicker>`, `<radStringPicker>`, `<radDatePicker>`, `<radDateTimePicker>`, `<radTimePicker>`, `<radCalendarPicker>`, `<radDurationPicker>`, `<radDurationHoursPicker>`, `<radDurationMinutesPicker>`::
+link:PickerPropertyView[PickerPropertyView `<radPicker>`, `<radStringPicker>`, `<radDatePicker>`, `<radDateTimePicker>`, `<radTimePicker>`, `<radCalendarPicker>`, `<radDurationPicker>`, `<radDurationHoursPicker>`, `<radDurationMinutesPicker>`]::
 Renders a property as a Picker of the appropriate type.
 
 RadioPropertyView `<radRadio>`::
@@ -131,6 +125,13 @@ A popupmenu to select between a set of actions.
 
 Slot `<define-slot>`, `<fill-slot>`::
 A placeholder that can be inserted into a View, that will be filled at activation time by a Slot.
+
+== Core Codename One Components
+
+You can use _any_ Codename One component in a RAD view, but we have included some dedicated Wiki pages for some of these core components to demonstrate their usage within CodeRAD.
+
+link:Picker[Picker `<picker>`, `<stringPicker>`, `<datePicker>`, `<dateTimePicker>`, `<timePicker>`, `<calendarPicker>`, `<durationPicker>`, `<durationHoursPicker>`, `<durationMinutesPicker>`]::
+The Picker component.
 
 == Models
 

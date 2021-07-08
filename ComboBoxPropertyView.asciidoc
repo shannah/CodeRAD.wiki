@@ -1,0 +1,58 @@
+= ComboBoxPropertyView
+
+`<radComboBox>` • https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/propertyviews/ComboBoxPropertyView.html[javadoc]
+
+image::images/ComboBoxPropertyView.png[]
+
+== Synopsis
+
+A https://www.codenameone.com/javadoc/com/codename1/ui/ComboBox.html[ComboBox] component that is bound to a view property.
+
+== Usage
+
+The `<radComboBox>` should wrap a `<comboBox>` tag.  The `tag` attribute specifies a view model property to bind to.
+
+.Example `<radComboBox>` bound to the `favColor` view property.
+[source,xml]
+----
+<define-tag name="favColor"/>
+
+<radComboBox tag="favColor">
+    <comboBox model="csv:Red, Green, Blue, Orange, Black"/>
+</radComboBox>
+----
+
+== Attributes
+
+tag::
+The view model property to bind to.
+
+== View Model
+
+The bound property needs to be compatible with the row-type of the list model of the https://www.codenameone.com/javadoc/com/codename1/ui/ComboBox.html[ComboBox].
+
+The bound property should match the row-type of the ComboBox list model.  E.g. If the ComboBox model includes Strings, then the bound property should be of type `String`.  If the ButtonList model includes `Entity` objects, then the bound property should be of type `Entity`.
+
+== Examples
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8" ?>
+<y xsi:noNamespaceSchemaLocation="RADComboBoxSample.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<title>RADComboBox Sample</title>
+
+    <define-tag name="favColor"/>
+
+    <radComboBox tag="favColor">
+        <comboBox model="csv:Red, Green, Blue, Orange, Black"/>
+    </radComboBox>
+
+
+
+    <label>You have selected:</label>
+    <radLabel tag="favColor"/>
+
+</y>
+----
+image::images/RADComboBoxSample.png[]
+

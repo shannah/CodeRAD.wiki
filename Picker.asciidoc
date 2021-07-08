@@ -1,0 +1,164 @@
+= Picker
+
+`<picker>` • https://www.codenameone.com/javadoc/com/codename1/ui/spinner/Picker.html[javadoc]
+
+== Synopsis
+
+Picker is a component and API that allows either popping up a spinner or using the native picker API when applicable. This is quite important for some platforms where the native spinner behavior is very hard to replicate.
+
+It includes several different "flavours", and there is a specialized _alias_ XML tag for each flavour.
+
+NOTE: Use the link:PickerPropertyView[PickerPropertyView `<radPicker>`] instead if you want to _bind_ the picker to a view model property.
+
+== Usage
+
+=== String Pickers
+
+Use the `<picker strings="...">` variant to create a picker to choose between a set of strings.
+
+[source,xml]
+----
+<picker strings="csv:Red, Green, Blue" />
+----
+
+image::images/StringPickerField.png[]
+
+image::images/StringPIckerPopup.png[]
+
+[TIP]
+====
+The `csv:` prefix will result in the common-separated-values in this attribute to be converted into a `String[]` array.  The above example is roughly equivalent to:
+
+[source,java]
+----
+Picker myPicker = new Picker();
+myPicker.setStrings(new String[]{"Red", "Green", "Blue"});
+----
+====
+
+=== Date Pickers
+
+Use the `<datePicker>` tag for a picker that allows the user to select a date..
+
+[source,xml]
+----
+<datePicker/>
+----
+
+image::images/DatePickerField.png[]
+
+image::images/DatePickerPopup.png[]
+
+=== Time Pickers
+
+User the `<timePicker>` tag for a picker that allows the user to a select a time.
+
+[source,xml]
+----
+<timePicker/>
+----
+
+image::images/TimePickerField.png[]
+
+image::images/TimePickerPopup.png[]
+
+=== Date and Time Pickers
+
+Use the `<dateTimePicker>` for a picker that allows the user to select both a date and time.
+
+[source,xml]
+----
+<dateTimePicker/>
+----
+
+image::images/DateTimePickerField.png[]
+
+image::images/DateTimePickerPopup.png[]
+
+=== Calendar Pickers
+
+Use the `<calendarPicker>` tag for a picker that allows the user to select a date using a calendar.
+
+[source,xml]
+----
+<calendarPicker/>
+----
+
+image::images/CalendarPickerFieldAndPopup.png[]
+
+
+=== Duration Pickers
+
+Use the `<durationPicker>` tag for a picker that allows the user to select a duration in minutes and seconds.
+
+[source,xml]
+----
+<durationPicker/>
+----
+
+image::images/DurationPickerPopup.png[]
+
+=== Duration Hours Pickers
+
+Use the `<durationHours>` tag for a picker that allows the user to select a duration in hours.
+
+[source,xml]
+----
+<durationHoursPicker/>
+----
+
+image::images/DurationHoursPickerPopup.png[]
+
+=== Duration Minutes Pickers
+
+Use the `<durationMinutes>` tag for a picker that allows the user to select a duration in minutes.
+
+[source,xml]
+----
+<durationMinutesPicker/>
+----
+
+image::images/DuriationMinutesPickerFieldAndPopup.png[]
+
+== Attributes
+
+See https://www.codenameone.com/javadoc/com/codename1/ui/spinner/Picker.html[Picker javadocs] for a full list of properties.  All "setters" can be set using XML attributes.
+
+== Examples
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8" ?>
+<y safeArea="true" scrollableY="true" xsi:noNamespaceSchemaLocation="PickerSamples.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>Picker Samples</title>
+
+    <spanLabel>This page demonstrates unbound pickers.</spanLabel>
+    <spanLabel>For pickers bound to models see see: </spanLabel>
+    <button rad-href="#RADPickerSamples">RAD Picker Samples</button>
+
+    <label>Pick a color</label>
+    <picker strings="csv:Red, Green, Blue" />
+
+    <label>Datepicker</label>
+    <datePicker/>
+
+    <label>Timepicker</label>
+    <timePicker/>
+
+    <label>Date and Time picker</label>
+    <dateTimePicker/>
+
+    <label>Calendar Picker</label>
+    <calendarPicker/>
+
+    <label>Duration Picker</label>
+    <durationPicker/>
+
+    <label>Duration Hours Picker</label>
+    <durationHoursPicker/>
+
+    <label>Duration Minutes Picker</label>
+    <durationMinutesPicker/>
+
+</y>
+----
