@@ -4,7 +4,7 @@
 
 == Synopsis
 
-A binding wrapper for https://www.codenameone.com/javadoc/com/codename1/components/ButtonList.html[ButtonList] subclasses such as https://www.codenameone.com/javadoc/com/codename1/components/CheckBoxList.html[CheckBoxList], https://www.codenameone.com/javadoc/com/codename1/components/RadioButtonList.html[RadioButtonList], and https://www.codenameone.com/javadoc/com/codename1/components/SwitchList.html[SwitchList].  This allows us to bind the _selections_ in a ButtonList with property in the ViewModel.
+A binding wrapper for https://www.codenameone.com/javadoc/com/codename1/components/ButtonList.html[ButtonList] subclasses such as link:CheckBoxList[CheckBoxList], https://www.codenameone.com/javadoc/com/codename1/components/RadioButtonList.html[RadioButtonList], and https://www.codenameone.com/javadoc/com/codename1/components/SwitchList.html[SwitchList].  This allows us to bind the _selections_ in a ButtonList with property in the ViewModel.
 
 == Usage
 
@@ -42,6 +42,8 @@ For _single_ selection https://www.codenameone.com/javadoc/com/codename1/ui/list
 == Examples
 
 === CheckBoxList
+
+TIP: See link:CheckBoxList[] for more examples using `<checkBoxList>`.
 
 [source, xml]
 ----
