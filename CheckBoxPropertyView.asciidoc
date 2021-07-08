@@ -1,0 +1,41 @@
+= CheckBoxPropertyView
+
+`<radCheckBox>` • https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/propertyviews/CheckBoxPropertyView.html[javadoc]
+
+== Synopsis
+
+A https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] component bound to a view model property.
+
+== Usage
+
+The `tag` attribute specifies the view model property to bind to.  Should be type `boolean`.  The `component.*` attributes allow you to set properties on the actual https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] component, since `<radCheckBox>` is a container that _wraps_ the CheckBox.
+
+[source,xml]
+----
+<define-tag name="formBottomPadding" type="boolean"/>
+<radCheckBox
+    tag="formBottomPadding"
+    component.text="Use Form BottomPadding Editing Mode"
+/>
+----
+
+== Attributes
+
+tag::
+References the view model property to bind to.  The property should be of type `boolean`.
+
+component.*::
+Sets properties on the embedded https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] component.
+
+== Examples
+
+[source,xml]
+----
+<define-tag name="formBottomPadding" type="boolean"/>
+<radCheckBox
+    tag="formBottomPadding"
+    component.text="Use Form BottomPadding Editing Mode"
+/>
+----
+
+image::images/CheckBoxPropertyView.png[]

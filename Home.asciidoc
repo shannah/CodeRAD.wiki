@@ -53,7 +53,7 @@ A Tabs component that is backed by a view model.
 link:RADButtonList[ButtonListPropertyView `<radButtonList>`]::
 Renders a property as a ButtonList
 
-CheckBoxPropertyView `<radCheckBox>`::
+link:CheckBoxPropertyView[CheckBoxPropertyView `<radCheckBox>`]::
 Renders a property as a CheckBox.
 
 ComboBoxPropertyView `<radComboBox>`::
