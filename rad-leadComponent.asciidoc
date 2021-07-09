@@ -1,0 +1,22 @@
+= `rad-leadComponent` attribute
+
+== Synopsis
+
+Specifies the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html#setLeadComponent-com.codename1.ui.Component-[leadComponent] property of a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] using a selector string that is compatible with https://www.codenameone.com/javadoc/com/codename1/ui/ComponentSelector.html[ComponentSelector].  This attribute was added because the standard https://www.codenameone.com/javadoc/com/codename1/ui/Container.html#setLeadComponent-com.codename1.ui.Component-[leadComponent] property is difficult to set in XML, since it requires a reference to the component that is to be set as the lead component, and this component is usually a child of the container, so it can be difficult to reference by other means.
+
+== Usage
+
+Generally the lead component will be a button that you want to pipe all events of the container to.  Give the button a name so that you can reference it from the `rad-leadComponent` attribute.  In the following example, the `<button>` with name "MyButton" is targeted as the lead component for the `<myContainer>` because it is targeted by name in the `rad-leadComponent` attribute.
+
+[source,xml]
+----
+<myContainer rad-leadComponent="#MyButton">
+
+    ...
+    <button name="MyButton" hidden="true"></button>
+</myContainer>
+----
+
+== Examples
+
+See https://shannah.github.io/CodeRAD/manual/#using-lead-component[Using a Lead Component] in the Getting Started tutorial for usage instructions and example.

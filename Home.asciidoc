@@ -217,7 +217,7 @@ Used only with the `<grid>` tag.  Specifies the number of columns in the grid.
 rad-transition::
 Specifies transitions that should be used when properties change due to bindings.  Used in conjunction with `bind-*` attributes or `rad-href` attribute.
 
-rad-leadComponent::
+link:rad-leadComponent[]::
 Specifies the lead component for a container, using ComponentSelector query syntax.
 
 link:rad-implements[]::
