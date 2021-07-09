@@ -1,0 +1,28 @@
+= `rad-implements` attribute
+
+== Synopsis
+
+An attribute that can be added to the _root_ tag of a RAD view to specify interfaces that the view class should implement.  This is primarily for adding interfaces that define some constants so that they can be accessed by simple name in Java expressions in the view.
+
+== Usage
+
+.Example MyView.xml
+[source,xml]
+----
+<?xml version="1.0"?>
+<y rad-implements="com.example.myapp.GlobalActions, com.example.myapp.Constants">
+...
+</y>
+----
+
+With the above use of `rad-implements` the resulting Java view class would be something like:
+
+[source, java]
+----
+public MyView extends AbstractEntityView<MyViewModel>
+    implements com.example.myapp.GlobalActions, com.example.myapp.Constants {
+    ...
+}
+----
+
+
