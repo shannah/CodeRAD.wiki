@@ -223,7 +223,7 @@ Specifies the lead component for a container, using ComponentSelector query synt
 rad-implements::
 Used only in the root tag.  A comma-delimited list of interfaces that the view should implement.
 
-rad-href::
+link:rad-href[]::
 Specifies a location to "go to", when an action occurs on the component.  Typically used with the `<button>` component to navigate to a new form, but can be used with any view in conjunction with the `rad-href-trigger` attribute.
 
 rad-href-trigger::

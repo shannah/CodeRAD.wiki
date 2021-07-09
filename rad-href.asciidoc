@@ -1,0 +1,166 @@
+= `rad-href` attribute
+
+== Synopsis
+
+An attribute that can be added to _any_ https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionSource.html[ActionSource] component (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[`<button>`], https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[`<multiButton>`], etc.) or https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/ui/EntityView.html[EntityView] which specifies a URI to navigate the app to when a designated event is fired on the component.
+
+When added to an `ActionSource` component like `<button>` or `<multiButton>`, the link is triggered by an _ActionEvent_.  When added to an `EntityView`, you must also add the `rad-href-trigger` attribute to specify the https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/nodes/ActionNode.Category.html[ActionNode.Category] that should trigger the event.
+
+== Usage
+
+[source,xml]
+----
+<myComponent
+    rad-href="targetURI [context setting]"
+    rad-href-trigger="TRIGGER_CATEGORY" ...
+/>
+----
+
+Where:
+
+targetURI::
+The target URI of the link (i.e. where does the app navigate to as a result of clicking this link).
++
+See <<uri-syntax>>.
+
+context setting::
+The navigation context setting for the link.  Possible values include _child_, _sibling_, _top_, and __blank_.  Default value is _child_.
++
+See <<context-settings>>.
+
+TRIGGER_CATEGORY::
+Only for use in EntityViews.  The Action category that should trigger the link.
+
+[#uri-syntax]
+== URI Syntax
+
+The `rad-href` allows a few different URI types, and more formats may be added.  Currently you can:
+
+. specify another RAD View to navigate to using `#ViewName`,
+. or you can specify  web page to open (externally) using an `http://` or `https://` URL.
+
+
+[#context-settings]
+== Context Settings
+
+When navigating to another view, you can specify the navigation context by appending a space, then one of the following context settings at the end of the `rad-href` attribute value:
+
+child::
+(Default) The target form controller will be a _child_ of the current form controller.  E.g. The form's _back_ button will return to _this_ form.
+
+sibling::
+The target form controller will be a _sibling_ of the current form controller.  E.g. The form's _back_ button will navigate to the _parent_ form of this form - or the same place that _this_ form's _back_ button goes.
+
+top::
+The target form controller will be created as a top-level form.  It's direct parent will be the application controller.  E.g. The form will not have a _back_ button.
+
+_blank::
+Used only with `http://` and `https://` URLs.  This will cause the URL to open in the system's web browser.  I.e. it will leave the app.
+
+sel:SELECTOR::
+_SELECTOR_ is a query selector (similar to a CSS selector) that identifies a _container_ within the existing form into which the target view should be loaded.  See https://www.codenameone.com/javadoc/com/codename1/ui/ComponentSelector.html[ComponentSelector] for selector syntax.
+
+sheet::
+Loads the target view inside a https://www.codenameone.com/javadoc/com/codename1/ui/Sheet.html[Sheet].  You can also use one of the variants of this: `sheet-top`, `sheet-left`, `sheet-right`, or `sheet-center` to specify where the sheet should be positioned.
+
+== Examples
+
+=== Simple Link to Another View
+
+.Link to another view in the same package.  Target view defined in _BindingsPage.xml_.
+[source,xml]
+----
+<button rad-href="#BindingsPage">Bindings</button>
+----
+
+=== Loading into Sheet
+
+[source,xml]
+----
+<?xml version="1.0"?>
+<y xsi:noNamespaceSchemaLocation="SheetSample.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>Sheet Sample</title>
+    <button rad-href="#StartPage sheet">Open Sheet</button>
+    <button rad-href="#StartPage sheet-top">Open Sheet Top</button>
+    <button rad-href="#StartPage sheet-left">Open Sheet Left</button>
+    <button rad-href="#StartPage sheet-right">Open Sheet Right</button>
+    <button rad-href="#StartPage sheet-center">Open Sheet center</button>
+</y>
+----
+
+=== Master Detail Using SplitPane
+
+The following example creates a https://www.codenameone.com/javadoc/com/codename1/components/SplitPane.html[SplitPane], where the left side includes a menu of buttons.  Clicking on any of the buttons will load a corresponding view in the _right_ pane.
+
+[source,xml]
+----
+<?xml version="1.0"?>
+<splitPane xsi:noNamespaceSchemaLocation="IFrameSample.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>IFrame Sample</title>
+    <y>
+        <button rad-href="#StartPage sel:#Center"
+            rad-transition="rad-href 1s flip">Start Page
+        </button>
+
+        <button rad-href="#BindingsPage sel:#Center"
+            rad-transition="rad-href 1s flip">Bindings Page (Flip)
+        </button>
+
+        <button rad-href="#BindingsPage sel:#Center"
+            rad-transition="rad-href 1s slide">Bindings Page (Slide)
+        </button>
+
+        <button rad-href="#BindingsPage sel:#Center"
+            rad-transition="rad-href 1s cover">Bindings Page (Cover)
+        </button>
+
+        <button rad-href="#BindingsPage sel:#Center"
+            rad-transition="rad-href 1s fade">Bindings Page (Fade)
+        </button>
+
+        <button rad-href="#BindingsPage sel:#Center"
+            rad-transition="rad-href 1s uncover">Bindings Page (Uncover)
+        </button>
+
+        <button rad-href="#IFrameSample sel:#Center"
+            rad-transition="rad-href 1s flip">IFrame Sample Page</button>
+        <button rad-href="#CustomViewControllerSample sel:#Center"
+            rad-transition="rad-href 1s flip">Custom View Controller
+        </button>
+    </y>
+
+    <border name="Center">
+        <label layout-constraint="center">Placeholder for content</label>
+    </border>
+</splitPane>
+----
+
+NOTE: This example also makes use of the link:rad-transition[] attribute to employ a nice transition when changing the view of the container.
+
+The active ingredient of this example is that the target context of each of the buttons is `sel:#Center`, which means that the target view should be loaded in a container with `name="Center"`.  This will target `<border name="Center">` container.
+
+image::images/rad-href-master-detail-iframe.png[]
+
+=== Example HTTP URLs
+
+.Button that opens the Codename One website in the system browser.
+[source,xml]
+----
+<button rad-href="https://www.codenameone.com _blank">codenameone.com</button>
+----
+
+=== Example Navigation Contexts
+
+.Opens the _WelcomePage_ view as a _top_ level form (i.e. a direct child of the ApplicationController), and no back-button.
+[source,xml]
+----
+<button rad-href="#WelcomePage top">Welcome</button>
+----
+
+.Opens the _DetailsPage_ view as a _sibling_ of the current form (i.e. it's back button will go to the same place that the current form's back button goes).
+[source,xml]
+----
+<button rad-href="#DetailsPage sibling">Details</button>
+----
+
+See link:Controllers[] for more information about the controller hierarchy.
