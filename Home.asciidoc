@@ -77,7 +77,7 @@ Renders a property as a Switch.
 TablePropertyView `<radTable>`::
 Renders a property as a table.
 
-TextAreaPropertyView `<radTextArea>`::
+link:TextAreaPropertyView[TextAreaPropertyView `<radTextArea>`]::
 Renders a property as a TextArea.
 
 TextFieldPropertyView `<radTextField>`::

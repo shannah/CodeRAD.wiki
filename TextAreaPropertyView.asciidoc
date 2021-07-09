@@ -1,0 +1,54 @@
+= TextAreaPropertyView
+
+`<radTextArea>` • https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/propertyviews/TextAreaPropertyView.html[javadoc]
+
+== Synopsis
+
+A `<textArea>` that is bound to a view property.
+
+== Usage
+
+[source,xml]
+----
+<radTextArea tag="..."/>
+----
+
+== Attributes
+
+tag::
+A tag for the property of the view model to bind to.
+
+component.*::
+Set properties on the embedded https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea]
+
+== Example
+
+The following example creates a view property "description" which we bind a `<radTextArea>` to.  We also add a binding to a label that tracks the number of characters in the text area.
+
+[source,xml]
+----
+<?xml version="1.0"?>
+<y xsi:noNamespaceSchemaLocation="RADTextAreaSample.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>RADTextArea Sample</title>
+
+    <define-tag name="description"/>
+
+    <label>Enter Description</label>
+    <radTextArea tag="description"/>
+    <flow>
+        <label>Char count</label>
+        <label bind-text="java:String.valueOf(${description}.text.length())"
+            rad-transition="text 0s"
+        />
+    </flow>
+
+</y>
+----
+
+image::images/RADTextAreaSample.png[]
+
+== See Also
+
+. https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/propertyviews/TextAreaPropertyView.html[TextAreaPropertyView javadocs]
+. https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea javadocs]
+
