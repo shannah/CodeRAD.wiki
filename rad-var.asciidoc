@@ -1,0 +1,72 @@
+= `rad-var` attribute
+
+== Synopsis
+
+Attribute that can be added to _any_ component in a RAD view, which adds a reference to the component as a member variable on the view.  This is an easy way to access the component from Java expressions in the page.  E.g. inside `<script>` tags, and attributes with Java expressions.
+
+== Usage
+
+`<someComponent rad-var="[+|-]varName" .../>`
+
+The _varName_ can be optionally prefixed with `-` or `+` to make the variable either _public_ or _private_.  Default scope is _package private_.
+
+== Examples
+
+Consider the following:
+
+[source,xml]
+----
+<textField rad-var="usernameField"/>
+----
+
+This would result in the following member variable being defined in the view's class:
+
+[source,java]
+----
+TextField usernameField;
+----
+
+And this would be set to a reference to the given `<textField>` when it is created.
+
+You could then access the text field from within a script tag on the page:
+
+[source,xml]
+----
+<script><![CDATA[
+usernameField.addActionListener(evt->{
+    System.out.println("Username is "+usernameField.getText());
+});
+]]></script>
+----
+
+=== Example Private Variable
+
+To make the variable _private_, just prefix the var name with `-`.  E.g.
+
+[source,xml]
+----
+<textField rad-var="-usernameField"/>
+----
+
+This would result in the following member variable being defined in the view's class:
+
+[source,java]
+----
+private TextField usernameField;
+----
+
+=== Example Public Variable
+
+To make the variable _public_, just prefix the var name with `+`.  E.g.
+
+[source,xml]
+----
+<textField rad-var="+usernameField"/>
+----
+
+This would result in the following member variable being defined in the view's class:
+
+[source,java]
+----
+public TextField usernameField;
+----
