@@ -214,7 +214,7 @@ Used only with the `<grid>` tag. Specifies the number of rows in the grid.
 layout-columns::
 Used only with the `<grid>` tag.  Specifies the number of columns in the grid.
 
-rad-transition::
+link:rad-transition[]::
 Specifies transitions that should be used when properties change due to bindings.  Used in conjunction with `bind-*` attributes or `rad-href` attribute.
 
 link:rad-leadComponent[]::
