@@ -1,0 +1,39 @@
+= `rad-href-trigger` attribute
+
+== Synopsis
+
+Used in conjunction with the link:rad-href[] attribute to specify the https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/nodes/ActionNode.Category.html[ActionNode.Category] that should trigger the link to occur.
+
+== Usage
+
+[source,xml]
+----
+<someEntityView rad-href="#TargetView" rad-href-trigger="ACTION_CATEGORY"/>
+----
+
+Where
+
+TargetView::
+The name of the target view to navigate to.
+
+ACTION_CATEGORY::
+An https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/nodes/ActionNode.Category.html[ActionNode.Category] that should trigger the link.
+
+== Example
+
+The following example is from the https://github.com/shannah/tweetapp[Tweetapp].
+
+[source,xml]
+----
+<twtsearchButton
+    rad-href="#SearchForm"
+    rad-href-trigger="TWTSearchButton.SEARCH_ACTION"
+/>
+----
+
+This uses the https://github.com/shannah/TweetAppUIKit/wiki/TWTSearchButton[`<twtsearchButton>`] component which defines the action category _SEARCH_ACTION_ that can be "subscribed" to to be notified when the user clicks on the button.  We specify this action category in the _rad-href-trigger_ attribute to have that action trigger the link.
+
+
+== See Also
+
+. link:rad-href[] attribute

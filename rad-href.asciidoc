@@ -164,3 +164,7 @@ image::images/rad-href-master-detail-iframe.png[]
 ----
 
 See link:Controllers[] for more information about the controller hierarchy.
+
+== See Also
+
+. link:rad-href-trigger[]

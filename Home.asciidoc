@@ -226,7 +226,7 @@ Used only in the root tag.  A comma-delimited list of interfaces that the view s
 link:rad-href[]::
 Specifies a location to "go to", when an action occurs on the component.  Typically used with the `<button>` component to navigate to a new form, but can be used with any view in conjunction with the `rad-href-trigger` attribute.
 
-rad-href-trigger::
+link:rad-href-trigger[]::
 Specifies the action that triggers a `rad-href` navigation.
 
 link:rad-var[rad-var]::
