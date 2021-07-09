@@ -71,7 +71,7 @@ Renders a property as a RadioButton.
 link:SpanLabelPropertyView[SpanLabelPropertyView `<radSpanLabel>`]::
 Renders a property as a SpanLabel.
 
-SwitchPropertyView `<radSwitch>`::
+link:SwitchPropertyView[SwitchPropertyView `<radSwitch>`]::
 Renders a property as a Switch.
 
 TablePropertyView `<radTable>`::
