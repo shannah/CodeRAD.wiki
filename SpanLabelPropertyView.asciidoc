@@ -1,0 +1,17 @@
+= SpanLabelPropertyView
+
+`<radSpanLabel>` • https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/propertyviews/SpanLabelPropertyView.html[javadoc]
+
+== Synopsis
+
+Binds a `<spanLabel>` to a view model property.
+
+NOTE: Since this component provides only a one-way binding with the view model, it doesn't offer any value over using `<spanLabel bind-text=".."/>`.
+
+== Attributes
+
+tag::
+The tag of the view model property to bind to.
+
+component.*::
+Set attributes on the embedded `<spanLabel>`.

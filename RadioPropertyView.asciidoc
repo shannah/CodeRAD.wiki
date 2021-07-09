@@ -1,0 +1,10 @@
+= RadioPropertyView
+
+`<radRadio>` • https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/propertyviews/RadioPropertyView.html[javadoc]
+
+== Synopsis
+
+Provides a binding from a `<radioButton>` to view property.
+
+NOTE: Radio buttons only make sense when multiple buttons are grouped together in a button group, because they are supposed toggle between each other.  Therefore, this component has limited useful application on its own.  A better solution for radio buttons is link:RADButtonList[`<radButtonList>`] with embedded link:ButtonList#radiobuttonlist[`<radioButtonList>`].
+

@@ -65,10 +65,10 @@ Renders a property as an ImageContainer.
 link:PickerPropertyView[PickerPropertyView `<radPicker>`, `<radStringPicker>`, `<radDatePicker>`, `<radDateTimePicker>`, `<radTimePicker>`, `<radCalendarPicker>`, `<radDurationPicker>`, `<radDurationHoursPicker>`, `<radDurationMinutesPicker>`]::
 Renders a property as a Picker of the appropriate type.
 
-RadioPropertyView `<radRadio>`::
+link:RadioPropertyView[RadioPropertyView `<radRadio>`]::
 Renders a property as a RadioButton.
 
-SpanLabelPropertyView `<radSpanLabel>`::
+link:SpanLabelPropertyView[SpanLabelPropertyView `<radSpanLabel>`]::
 Renders a property as a SpanLabel.
 
 SwitchPropertyView `<radSwitch>`::
