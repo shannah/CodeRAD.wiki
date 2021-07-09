@@ -1,0 +1,24 @@
+= `rad-condition` attribute
+
+== Synopsis
+
+An attribute that can be added to _any_ XML tag of a RAD view, whose value contains a java expression resolving to a `boolean` that will be run at the time that the component is created (at runtime), and dictates whether the component should be added to the UI or not.
+
+== Usage
+
+[source,xml]
+----
+<someComponent rad-condition="expression" .../>
+----
+
+Where the _expression_ is a Java expression that resolves to a boolean.
+
+== Examples
+
+The following label will only be created/added to the UI in portrait mode:
+
+[source,xml]
+----
+<label rad-condition="CN.isPortrait()">In Portrait Mode</label>
+----
+

@@ -229,9 +229,9 @@ Specifies a location to "go to", when an action occurs on the component.  Typica
 rad-href-trigger::
 Specifies the action that triggers a `rad-href` navigation.
 
-link:[rad-var]::
+link:rad-var[rad-var]::
 Creates a variable reference to this component so that it can be accessed via Java expressions in the view.
 
-rad-condition::
+link:rad-condition[]::
 A java expression that returns a boolean, which decides whether the component should be rendered.  The expression is run at the time the view is created.
 
