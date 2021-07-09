@@ -1,0 +1,54 @@
+= TextFieldPropertyView
+
+`<radTextField>` • https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/propertyviews/TextFieldPropertyView.html[javadoc]
+
+== Synopsis
+
+A `<textField>` that is bound to a view property.
+
+== Usage
+
+[source,xml]
+----
+<radTextField tag="..."/>
+----
+
+== Attributes
+
+tag::
+A tag for the property of the view model to bind to.
+
+component.*::
+Set properties on the embedded https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextField]
+
+== Example
+
+The following example creates a view property "description" which we bind a `<radTextField>` to.  We also add a binding to a label that tracks the number of characters in the text field.
+
+[source,xml]
+----
+<?xml version="1.0"?>
+<y xsi:noNamespaceSchemaLocation="RADTextFieldSample.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>RADTextField Sample</title>
+
+    <define-tag name="description"/>
+
+    <label>Enter Description</label>
+    <radTextField tag="description"/>
+    <flow>
+        <label>Char count</label>
+        <label bind-text="java:String.valueOf(${description}.text.length())"
+            rad-transition="text 0s"
+        />
+    </flow>
+
+</y>
+----
+
+image::images/RADTextFieldSample.png[]
+
+== See Also
+
+. https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/propertyviews/TextFieldPropertyView.html[TextFieldPropertyView javadocs]
+. https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField javadocs]
+

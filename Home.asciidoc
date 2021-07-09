@@ -80,7 +80,7 @@ Renders a property as a table.
 link:TextAreaPropertyView[TextAreaPropertyView `<radTextArea>`]::
 Renders a property as a TextArea.
 
-TextFieldPropertyView `<radTextField>`::
+link:TextFieldPropertyView[TextFieldPropertyView `<radTextField>`]::
 Renders a property as a TextField.
 
 
