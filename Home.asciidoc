@@ -208,7 +208,7 @@ Fills a slot that is defined in a view.
 link:title[`<title>`]::
 A tag that allows you to manipulate the contents and behaviour of the title bar of forms in which the view is included.
 
-`<script>`::
+link:script[`<script>`]::
 Embeds _java_ code that is executed inside the view in the current context.
 
 `<import>`::

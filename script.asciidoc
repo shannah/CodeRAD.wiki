@@ -1,0 +1,136 @@
+= `<script>`
+
+== Synopsis
+
+Embeds a block of _Java_ code to be executed at the time the view is created.  The script has access to the <<script-environment,current environment>>, and it run at the point of the view creation where the script appears.  E.g. If the `<script>` is inside a `<textField>` tag, then it will be run at the time that the `TextField` component is created, and can access the `TextField` object via the special `it` variable.
+
+== Usage
+
+[source,xml]
+----
+<script>
+    ... java code ...
+</script>
+----
+
+[TIP]
+====
+Characters with special meaning in XML must be encoded as XML entities.  E.g. `&` must be encoded as `&amp;amp;`, `<` must be `&amp;lt;`, and `>` must be `&amp;gt;`.  You can avoid this by wrapping the script in a `CDATA` tag, which tells the XML parser that the content should be treated as raw character data and should not be parsed as XML.  E.g.
+
+For example, the following two script tags are both valid.  The first one encodes the less than sign the `&amp;lt;` XML entity.  The second doesn't need to encode it because it is inside a `CDATA` block.
+
+[source,xml]
+----
+<script>
+if (CN.getDisplayWidth() &lt; 500) {
+    System.out.println("Display width is less than 500 px");
+}
+</script>
+<script><![CDATA[
+if (CN.getDisplayWidth() < 500) {
+    System.out.println("Display width is less than 500 px");
+}
+]]></script>
+----
+
+But the following will give a compile error because the `<` character is neither XML encoded, nor inside a `CDATA` section.
+
+[source,xml]
+----
+<script>
+if (CN.getDisplayWidth() < 500) {
+    System.out.println("Display width is less than 500 px");
+}
+</script>
+----
+
+
+
+
+====
+
+== Examples
+
+The following example demonstrates the use of the `it` special variable to add an action listener to the parent `<textField>`.
+
+[source,xml]
+----
+<textField>
+    <script><![CDATA[
+        it.addActionListener(evt -> {
+            System.out.println("Text field text is "+it.getText());
+        });
+        System.out.println("Creating textfield "+it);
+    ]]></script>
+</textField>
+----
+
+==== Referencing Components in View
+
+You can reference components from a script if they have a `rad-var` attribute.
+
+[source,xml]
+----
+<label rad-var="currentTime"/>
+<button text="Update time">
+    <script><![CDATA[
+        it.addActionListener(evt -> {
+            currentTime.setText(new java.util.Date().toString());
+        });
+    ]]></script>
+</button>
+----
+
+
+[#script-environment]
+== Script Environment
+
+TIP: Java expressions in XML attributes have access to the same execution environment that is described in this section.
+
+The script execution environment includes one special variable `it` that contains a reference to the parent component.  In the above example, `it` refers to the `TextField` object created by the `<textField>` tag.
+
+The following variables are also available:
+
+Component it::
+A reference to the Component created by the parent tag of the _script_ tag. This variable will be an instance of the specific component generated.  There is no need to cast it to that type before using it.  E.g. If the parent tag is `<textField>` then `it` will be a `TextField` instance - not just a `Component` instance.
+
+boolean rowFocused::
+If inside a `<row-template>` tag, this refers to whether the current row is focused or not.
+
+int rowIndex::
+If inside a `<row-template>` tag, this refers to the row index (zero-based).
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/models/EntityList.html[EntityList] rowList::
+If inside a `<row-template>` tag, this refers to the parent `EntityList` component.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/models/Entity.html[Entity] rowModel::
+If inside a `<row-template>` tag this refers to the view model for the current row.  Otherwise it will be null.
+
+boolean rowSelected::
+If inside a `<row-template>` tag, this indicates whether the row being rendered is selected or not.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/ui/EntityView.html[EntityView] rowView::
+If inside a `<row-template>`, this will refer to the `EntityView` for the current row.  Otherwise it will be null.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/ui/EntityView.html[EntityView] view::
+If inside a `<row-template>`, this will refer to the `EntityView` for the current row.  Otherwise this will refer to the view itself.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/ui/ViewContext.html[ViewContext] context::
+The view context at the location of the `<script>` tag.  This context will include the view model and controller of the nearest parent that specifies it.  E.g. If inside a `<row-template>` tag, then this context will include the row model, rather than the root view model.  If a parent tag specifies the `view-controller` attribute, then the context will have this controller instead of the root view's controller.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/FormController.html[FormController] formController::
+A reference to the FormController object for the view.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/ApplicationController.html[ApplicationController] applicationController::
+A reference to the application controller object.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/ViewController.html[ViewController] viewController::
+A reference to the view controller to the nearest view controller at the location of the `<script>` tag.  Equivalent to `context.getController()`.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/AppSectionController.html[AppSectionController] sectionController::
+A reference to the app section controller.
+
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/FormController.html[FormController] parentFormController::
+A reference to the parent form controller for the current form.  May be null.
+
+

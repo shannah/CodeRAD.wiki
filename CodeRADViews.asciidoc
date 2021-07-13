@@ -1021,6 +1021,8 @@ A reference to the app section controller.
 https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/FormController.html[FormController] parentFormController::
 A reference to the parent form controller for the current form.  May be null.
 
+TIP: See link:script[] for more information about the `<script>` tag.
+
 ==== Referencing Components in View
 
 You can reference components from a script if they have a `rad-var` attribute.
