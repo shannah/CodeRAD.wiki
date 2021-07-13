@@ -220,13 +220,13 @@ Specifies that the view uses a specified tag library, which will automatically a
 link:define-tag[`<define-tag>`]::
 Defines a property in the view model for this view.
 
-`<define-category>`::
+link:define-category[`<define-category>`]::
 Defines an action category in this view that will allow controllers to inject actions into it.
 
 link:var[`<var>`]::
 Defines a variable that can be used throughout the view.
 
-`<bind-action>`::
+link:bind-action[`<bind-action>`]::
 Binds the parent component to a given action specified by category.  This is typically placed inside a `<button>` tag.
 
 == Special XML Attributes
