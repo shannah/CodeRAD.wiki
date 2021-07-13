@@ -1,0 +1,73 @@
+= `<import>`
+
+== Synopsis
+
+Add packages and classes to the namespace for this view.  This also embeds import statements inside the resulting _view_ java class so that your Java expressions can use them.
+
+== Usage
+
+Place zero or more `<import>` tags as child elements of the _root_ tag of the view.  The contents should be one or more _java_ `import` statements.
+
+[source,xml]
+----
+<import>
+import com.example.myapp.MyClass;
+import com.example.myapp.models.*;
+import static com.example.myapp.MyClass.myStaticFunc;
+</import>
+----
+
+Once you have imported a class or package, these classes can be referenced by their simple name throughout the view.  This includes the use of XML tags for creating imported https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] classes.
+
+For example, if you have defined your own component class at _com.example.myapp.components.MyCustomComponent_, then to use this component in a view you would need to import it:
+
+[source,xml]
+----
+<import>
+import com.example.myapp.components.MyCustomComponent;
+</import>
+
+<!-- Create instance of MyCustomComponent -->
+<myCustomComponent .../>
+----
+
+=== Scope of Imports
+
+Even though the `<import>` tag is a child of the _root_ view, the _scope_ of the imports are the entire view.  E.g. the `rad-controller` attribute of the _root_ tag, which specifies a _ViewController_ to use for the view, can use the _simple_ name instead of the fully-qualified name of the view controller class if it is imported in an `<import>` directive.
+
+E.g.  Both of the following examples will work, assuming you have defined a ViewController at _com.example.myapp.controllers.MyViewController_:
+
+.Specifying the view controller using its fully-qualified classname in the `rad-controller` attribute.
+[source,xml]
+----
+<?xml version="1.0"?>
+<y rad-controller="com.example.myapp.controllers.MyViewController">
+    ...
+</y>
+----
+
+.Specifying the view controller using its simple classname in the `rad-controller` attribute works because the `MyViewController` class is imported in the `<import>` tag.
+[source,xml]
+----
+<?xml version="1.0"?>
+<y rad-controller="MyViewController">
+    <import>
+    import com.example.myapp.controllers.MyViewController;
+    </import>
+</y>
+----
+
+The following is also valid:
+
+[source,xml]
+----
+<?xml version="1.0"?>
+<y rad-controller="MyViewController">
+    <import>
+    import com.example.myapp.controllers.*;
+    </import>
+</y>
+----
+
+
+

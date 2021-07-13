@@ -211,7 +211,7 @@ A tag that allows you to manipulate the contents and behaviour of the title bar 
 link:script[`<script>`]::
 Embeds _java_ code that is executed inside the view in the current context.
 
-`<import>`::
+link:import[`<import>`]::
 Allows you to include java import statements to add classes and packages to the view's namespace.
 
 `<use-taglib>`::
