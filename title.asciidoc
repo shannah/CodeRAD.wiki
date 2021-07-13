@@ -1,0 +1,69 @@
+= `<title>`
+
+== Synopsis
+
+The `<title>` tag allows you to manipulate the _title_ bar of the form that the view is added to.  Text content of this tag will be used as the form title that appears in the title area.  If you provide a _child_ element instead of text content, then its component will be used in the title area.  Alternatively, you can provide the `hidden="true"` attribute to hide the default title area altogether.
+
+== Usage
+
+A view should contain a single `<title>` tag, and it should be placed just under the _root_ container of the view.
+
+**Specifying Form Title Text**
+
+[source,xml]
+----
+<title>My Form Title</title>
+----
+
+**Specifying Form Title Component**
+
+[source,xml]
+----
+<title><label materialIcon="FontImage.MATERIAL_HOME"/></title>
+----
+
+**Hiding the Form Title Area**
+
+[source,xml]
+----
+<title hidden="true"/>
+----
+
+== Examples
+
+.Example form with a text title
+[source,xml]
+----
+<?xml version="1.0"?>
+<y xsi:noNamespaceSchemaLocation="TitleTextSample.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>My Form Title</title>
+</y>
+----
+
+image::images/TitleTextSample.png[]
+
+.Example form with Icon title
+[source,xml]
+----
+<?xml version="1.0"?>
+<y xsi:noNamespaceSchemaLocation="TitleIconSample.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title><label materialIcon="FontImage.MATERIAL_HOME"/></title>
+</y>
+----
+
+image::images/TitleIconSample.png[]
+
+.Example form where title bar is hidden.
+[source,xml]
+----
+<?xml version="1.0"?>
+<y safeArea="true" xsi:noNamespaceSchemaLocation="TitleHiddenSample.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title hidden="true"/>
+
+    <label>This form has no title area</label>
+
+    <button rad-href="java:back()">Go Back</button>
+</y>
+----
+
+image::images/TitleHiddenSample.png[]

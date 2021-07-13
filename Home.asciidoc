@@ -205,7 +205,7 @@ Creates a placeholder in the view whose contents can be overridden by a controll
 `<fill-slot>`::
 Fills a slot that is defined in a view.
 
-`<title>`::
+link:title[`<title>`]::
 A tag that allows you to manipulate the contents and behaviour of the title bar of forms in which the view is included.
 
 `<script>`::

@@ -38,6 +38,7 @@ The `rad-href` allows a few different URI types, and more formats may be added. 
 
 . specify another RAD View to navigate to using `#ViewName`,
 . or you can specify  web page to open (externally) using an `http://` or `https://` URL.
+. or you can specify a Java expression to execute using `java:...`.
 
 
 [#context-settings]
@@ -164,6 +165,15 @@ image::images/rad-href-master-detail-iframe.png[]
 ----
 
 See link:Controllers[] for more information about the controller hierarchy.
+
+=== Example: Creating a _Back_ Button
+
+All views include a _back()_ method that can be called to trigger a https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/FormController.FormBackEvent.html[FormBackEvent], which will cause the user to navigate back to the previous form.  We can trigger this in the `rad-href` attribute using the `java:` prefix as follows:
+
+[source,xml]
+----
+<button rad-href="java:back()">Go Back</button>
+----
 
 == See Also
 
