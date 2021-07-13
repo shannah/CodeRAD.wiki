@@ -214,7 +214,7 @@ Embeds _java_ code that is executed inside the view in the current context.
 link:import[`<import>`]::
 Allows you to include java import statements to add classes and packages to the view's namespace.
 
-`<use-taglib>`::
+link:use-taglib[`<use-taglib>`]::
 Specifies that the view uses a specified tag library, which will automatically add a set of imports to the view.
 
 `<define-tag>`::
