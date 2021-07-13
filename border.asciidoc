@@ -1,0 +1,48 @@
+= `<border>`
+
+== Synopsis
+
+A Container that uses https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] as its layout manager.  An alias for `<container layout="new BorderLayout()">`.
+
+== Usage
+
+[source,xml]
+----
+<border>
+    <button layout-constraint="north">North button</button>
+    <button layout-constraint="south">South button</button>
+    <button layout-constraint="east">East button</button>
+    <button layout-constraint="west">West button</button>
+    <button layout-constraint="center">Center Button</button>
+</border>
+----
+
+NOTE: All child components of a `<border>` tag _must_ include the link:layout-constraint[] attribute with a value of _north_, _south, _east_, _west_, or _center_.  If the `layout-constraint` value is prefixed with _java:_, then you can also provide a Java expression whose result will be used as the constraint.
+
+== Example
+
+The following example includes two `<border>` tags.  One as the root view of the form, and the other embedded inside the `center` of the root.  The embedded `<border>` tag demonstrates the use of the _java:_ prefix for the layout-constraint parameter that will allow you to specify the layout-constraint using a Java expression, rather than a literal.
+
+[source,xml]
+----
+<?xml version="1.0"?>
+<border safeArea="true" xsi:noNamespaceSchemaLocation="BorderLayoutSample.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>BorderLayout Sample</title>
+    <button layout-constraint="north">North button</button>
+    <button layout-constraint="south">South button</button>
+    <button layout-constraint="east">East button</button>
+    <button layout-constraint="west">West button</button>
+    <border layout-constraint="center">
+        <button layout-constraint="java:BorderLayout.NORTH">Center &lt; North</button>
+        <button layout-constraint="java:BorderLayout.SOUTH">Center &lt; South</button>
+    </border>
+</border>
+----
+
+image::images/BorderLayoutSample2.png[]
+
+== See Also
+
+. link:layout-constraint[]
+. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout javadocs]
+. https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container javadocs]

@@ -143,7 +143,7 @@ The RadioButton component.
 
 The following tags are aliases that create https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Conatiners] with specific https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[layout managers].
 
-border::
+link:border[]::
 A container with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout].
 borderAbsolute::
 A container with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html#CENTER_BEHAVIOR_CENTER_ABSOLUTE[absolute center behaviour].
@@ -233,7 +233,7 @@ Binds the parent component to a given action specified by category.  This is typ
 
 The following are XML attributes with special meaning in CodeRAD views.
 
-layout-constraint::
+link:layout-constraint[]::
 Set the layout constraint used to add the component to its parent.  Required when components appear inside containers with layouts, like `BorderLayout`, that require a layout constraint.
 
 link:layout-rows[]::
