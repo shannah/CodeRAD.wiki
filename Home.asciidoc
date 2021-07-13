@@ -123,7 +123,7 @@ A sheet with buttons for a set of options.  Rendered based on a set of actions.
 PopupActionsMenu::
 A popupmenu to select between a set of actions.
 
-Slot `<define-slot>`, `<fill-slot>`::
+https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/ui/Slot.html[Slot] link:define-slot[`<define-slot>`], link:fill-slot[`<fill-slot>`]::
 A placeholder that can be inserted into a View, that will be filled at activation time by a Slot.
 
 == Core Codename One Components
@@ -199,10 +199,10 @@ A controller class that handles application logic for a view.
 
 The following are tags with special meaning when used in RAD views.
 
-`<define-slot>`::
+link:define-slot[`<define-slot>`]::
 Creates a placeholder in the view whose contents can be overridden by a controller or containing view.
 
-`<fill-slot>`::
+link:fill-slot[`<fill-slot>`]::
 Fills a slot that is defined in a view.
 
 link:title[`<title>`]::
