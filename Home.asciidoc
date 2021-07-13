@@ -217,7 +217,7 @@ Allows you to include java import statements to add classes and packages to the 
 link:use-taglib[`<use-taglib>`]::
 Specifies that the view uses a specified tag library, which will automatically add a set of imports to the view.
 
-`<define-tag>`::
+link:define-tag[`<define-tag>`]::
 Defines a property in the view model for this view.
 
 `<define-category>`::

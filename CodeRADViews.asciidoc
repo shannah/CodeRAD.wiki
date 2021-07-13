@@ -294,6 +294,7 @@ Picker cmp = new Picker();
 cmp.setStrings(new String[]{"Red", "Green", "Blue"});
 ----
 
+[#view-model]
 == The View Model
 
 In order to realize the full potential of CodeRAD views, you need to bind the view to a view model.  A view model is automatically generated for each view by the annotation processor, but by default, the model doesn't contain any properties.  You can add properties to the view model via the `<define-tag>` tag, which will define a "Tag", and create a property in the view model with this tag.  You can then bind UI elements to this tag.
