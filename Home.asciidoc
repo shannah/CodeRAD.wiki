@@ -223,7 +223,7 @@ Defines a property in the view model for this view.
 `<define-category>`::
 Defines an action category in this view that will allow controllers to inject actions into it.
 
-`<var>`::
+link:var[`<var>`]::
 Defines a variable that can be used throughout the view.
 
 `<bind-action>`::
