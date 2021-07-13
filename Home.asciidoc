@@ -139,6 +139,34 @@ The Picker component.
 link:RadioButton[RadioButton `<radioButton>`]::
 The RadioButton component.
 
+== Containers
+
+The following tags are aliases that create https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Conatiners] with specific https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[layout managers].
+
+border::
+A container with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout].
+borderAbsolute::
+A container with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html#CENTER_BEHAVIOR_CENTER_ABSOLUTE[absolute center behaviour].
+center::
+A container with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout], centered.
+flow::
+A container with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout], aligned _left_.  Same as link:left[].
+link:grid[]::
+A container with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridLayout.html[GridLayout].
+layered::
+A container with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[]
+left::
+A container with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout], aligned left.
+right::
+A container with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] aligned right.
+x::
+A container with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[BoxLayout] (x-axis).
+
+y::
+A container with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[BoxLayout] (y-axis).
+
+
+
 == Models
 
 Entity::
@@ -208,10 +236,10 @@ The following are XML attributes with special meaning in CodeRAD views.
 layout-constraint::
 Set the layout constraint used to add the component to its parent.  Required when components appear inside containers with layouts, like `BorderLayout`, that require a layout constraint.
 
-layout-rows::
+link:layout-rows[]::
 Used only with the `<grid>` tag. Specifies the number of rows in the grid.
 
-layout-columns::
+link:layout-columns[]::
 Used only with the `<grid>` tag.  Specifies the number of columns in the grid.
 
 link:rad-transition[]::

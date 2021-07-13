@@ -1,0 +1,55 @@
+= `<grid>`
+
+== Synopsis
+
+A container that uses https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridLayout.html[GridLayout] as its layout manager.
+
+An alias for `<container layout="new GridLayout(...)"`.
+
+== Usage
+
+[source,xml]
+----
+<grid layout-columns="NUM_COLUMS" layout-rows="NUM_ROWS">
+...
+</grid>
+----
+
+Where _NUM_COLUMNS_ and _NUM_ROWS_ are integers representing the number of columns and rows in the grid respectively.
+
+== Example
+
+[source,xml]
+----
+<?xml version="1.0"?>
+<y xsi:noNamespaceSchemaLocation="GridLayoutSample.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title>GridLayout Sample</title>
+    <label>3 Column Grid</label>
+    <grid layout-columns="3">
+        <button>Column 1</button>
+        <button>Column 2</button>
+        <button>Column 3</button>
+    </grid>
+
+    <label>4 Columns 2 rows</label>
+    <grid layout-columns="4" layout-rows="2">
+        <button>Column 1</button>
+        <button>Column 2</button>
+        <button>Column 3</button>
+        <button>Column 4</button>
+        <button>Column 1</button>
+        <button>Column 2</button>
+        <button>Column 3</button>
+        <button>Column 4</button>
+    </grid>
+</y>
+----
+
+image::images/GridLayoutSample.png[]
+
+== See Also
+
+. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridLayout.html[GridLayout javadocs]
+. https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container javadocs]
+. link:layout-columns[]
+. link:layout-rows[]
