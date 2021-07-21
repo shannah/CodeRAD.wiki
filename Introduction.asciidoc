@@ -36,7 +36,8 @@ Model (or Entity) objects are plain Java interfaces marked with the `@RAD` annot
 ----
 @RAD
 public interface UserEntity extends Entity {
-    @RAD(tag="Person.name")
+    public static final Tag name = Person.name;
+    @RAD(tag="name")
     public String getName();
     public void setName(String name);
 }
